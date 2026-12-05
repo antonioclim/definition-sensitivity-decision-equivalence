@@ -1,0 +1,175 @@
+{
+  "scope": "synthetic correctness and negative tamper checks; no OA stress runs",
+  "status": "PASS",
+  "check_count": 38,
+  "checks": [
+    {
+      "check": "complete product enumeration",
+      "status": "PASS"
+    },
+    {
+      "check": "constant loss spectrum",
+      "status": "PASS"
+    },
+    {
+      "check": "asymmetric rational costs",
+      "status": "PASS"
+    },
+    {
+      "check": "strict threshold excludes exact equality",
+      "status": "PASS"
+    },
+    {
+      "check": "no simultaneous-membership claim",
+      "status": "PASS"
+    },
+    {
+      "check": "attainable spectrum retains an unattainable intermediate value",
+      "status": "PASS"
+    },
+    {
+      "check": "nonintegral loss is preserved exactly",
+      "status": "PASS"
+    },
+    {
+      "check": "nonintegral normalised loss is preserved exactly",
+      "status": "PASS"
+    },
+    {
+      "check": "self witness top/2",
+      "status": "PASS"
+    },
+    {
+      "check": "self witness below/1",
+      "status": "PASS"
+    },
+    {
+      "check": "self witness below/2",
+      "status": "PASS"
+    },
+    {
+      "check": "self witness below/3",
+      "status": "PASS"
+    },
+    {
+      "check": "unavailable local option",
+      "status": "PASS",
+      "rejection": "witness uses an unavailable local option"
+    },
+    {
+      "check": "altered counts",
+      "status": "PASS",
+      "rejection": "witness category counts do not match its assignment"
+    },
+    {
+      "check": "altered loss",
+      "status": "PASS",
+      "rejection": "witness loss does not reproduce"
+    },
+    {
+      "check": "altered rate",
+      "status": "PASS",
+      "rejection": "witness rates_candidate does not reproduce"
+    },
+    {
+      "check": "altered selected set",
+      "status": "PASS",
+      "rejection": "witness candidate does not reproduce"
+    },
+    {
+      "check": "joint equality removes locally allowed tuples",
+      "status": "PASS"
+    },
+    {
+      "check": "locally feasible but jointly infeasible witness",
+      "status": "PASS",
+      "rejection": "witness violates a joint constraint"
+    },
+    {
+      "check": "joint le relation",
+      "status": "PASS"
+    },
+    {
+      "check": "joint ge relation",
+      "status": "PASS"
+    },
+    {
+      "check": "explicit common domain",
+      "status": "PASS"
+    },
+    {
+      "check": "tuple excluded by explicit common domain",
+      "status": "PASS",
+      "rejection": "witness tuple is outside the explicit common domain"
+    },
+    {
+      "check": "common priority at exact ties",
+      "status": "PASS"
+    },
+    {
+      "check": "independently changed tie winner",
+      "status": "PASS",
+      "rejection": "witness reference does not reproduce"
+    },
+    {
+      "check": "reversed common priority still has zero loss",
+      "status": "PASS"
+    },
+    {
+      "check": "integer cross-products resolve a floating-point-collapsed near tie",
+      "status": "PASS"
+    },
+    {
+      "check": "quota edge 0",
+      "status": "PASS"
+    },
+    {
+      "check": "quota edge 3",
+      "status": "PASS"
+    },
+    {
+      "check": "lowest selection uses the opposite exact order",
+      "status": "PASS"
+    },
+    {
+      "check": "negative category counts",
+      "status": "PASS",
+      "rejection": "negative category count"
+    },
+    {
+      "check": "mass conservation",
+      "status": "PASS",
+      "rejection": "option violates mass conservation"
+    },
+    {
+      "check": "non-strict priority",
+      "status": "PASS",
+      "rejection": "priority must be a strict permutation of the units"
+    },
+    {
+      "check": "nonpositive costs",
+      "status": "PASS",
+      "rejection": "cost_fp must be positive"
+    },
+    {
+      "check": "oversized quota",
+      "status": "PASS",
+      "rejection": "quota outside unit range"
+    },
+    {
+      "check": "empty feasible domain is not reported exact",
+      "status": "PASS",
+      "rejection": "empty feasible joint domain"
+    },
+    {
+      "check": "assignment cap blocks a larger product",
+      "status": "PASS",
+      "rejection": "assignment cap exceeded: 131072>100000"
+    },
+    {
+      "check": "timeout does not return a partial exact spectrum",
+      "status": "PASS",
+      "rejection": "exact reference time limit exceeded before completion"
+    }
+  ]
+}

@@ -1,49 +1,42 @@
 #!/usr/bin/env python3
-"""Verify the complete delivered file set against its fixed SHA-256 manifest."""
-from pathlib import Path, PurePosixPath
+"""Verify the complete declared file set and SHA-256 contents of this folder."""
+import argparse
 import hashlib
 import json
-import sys
+from pathlib import Path, PurePosixPath
 
-ROOT = Path(__file__).resolve().parent
-MANIFEST = 'MANIFEST_SHA256.json'
+
+def fail(message):
+    raise SystemExit('FAIL: '+message)
+
 
 def main():
-    try:
-        document = json.loads((ROOT / MANIFEST).read_text(encoding='utf-8'))
-        rows = document['files']
-        if document.get('schema') != 'FIGURE_DELIVERY_MANIFEST_1' or not isinstance(rows, list):
-            raise ValueError('Unsupported manifest structure')
-        expected = {}
-        for row in rows:
-            name = row['path']
-            relative = PurePosixPath(name)
-            if not isinstance(name, str) or relative.is_absolute() or '..' in relative.parts or '\\' in name or name == MANIFEST:
-                raise ValueError('Unsafe or reserved manifest path')
-            if name in expected:
-                raise ValueError('Duplicate manifest path: ' + name)
-            expected[name] = row
-        actual = {}
-        for path in ROOT.rglob('*'):
-            if path.is_symlink():
-                raise ValueError('Unexpected symbolic link: ' + str(path.relative_to(ROOT)))
-            if path.is_file() and str(path.relative_to(ROOT)).replace('\\','/') != MANIFEST:
-                actual[path.relative_to(ROOT).as_posix()] = path
-        if set(actual) != set(expected):
-            missing = sorted(set(expected) - set(actual))
-            extra = sorted(set(actual) - set(expected))
-            raise ValueError('File list differs; missing=' + repr(missing) + '; extra=' + repr(extra))
-        for name, path in actual.items():
-            row = expected[name]
-            if path.stat().st_size != row['bytes']:
-                raise ValueError('Size differs: ' + name)
-            if hashlib.sha256(path.read_bytes()).hexdigest() != row['sha256']:
-                raise ValueError('SHA-256 differs: ' + name)
-        print('PASS: ' + str(len(actual)) + ' files match the closed delivery manifest.')
-        return 0
-    except (OSError, ValueError, KeyError, TypeError) as exc:
-        print('FAIL: ' + str(exc), file=sys.stderr)
-        return 2
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parent)
+    args=parser.parse_args()
+    root=args.root.resolve()
+    manifest=root/'MANIFEST_SHA256.json'
+    if not manifest.is_file() or manifest.is_symlink():fail('Manifest missing or a symbolic link.')
+    document=json.loads(manifest.read_text(encoding='utf-8'))
+    if document.get('schema')!='FIGURE_PACKAGE_INTEGRITY_1.0':fail('Unknown manifest schema.')
+    records=document.get('files')
+    if not isinstance(records,dict) or not records:fail('Manifest file mapping missing.')
+    for relative,digest in records.items():
+        path=PurePosixPath(relative)
+        if not relative or path.is_absolute() or '..' in path.parts or '.' in path.parts or '\\' in relative or str(path)!=relative:fail('Unsafe or noncanonical manifest path.')
+        if relative=='MANIFEST_SHA256.json':fail('The manifest cannot hash itself.')
+        if not isinstance(digest,str) or len(digest)!=64 or any(c not in '0123456789abcdef' for c in digest):fail('Invalid digest.')
+    actual=set()
+    for path in root.rglob('*'):
+        if path.is_symlink():fail('Symbolic links are not allowed in the figure package.')
+        if path.is_file() and path!=manifest:actual.add(path.relative_to(root).as_posix())
+    if actual!=set(records):
+        fail(f'File set differs: missing={sorted(set(records)-actual)}, unexpected={sorted(actual-set(records))}')
+    for relative,expected in records.items():
+        actual_digest=hashlib.sha256((root/relative).read_bytes()).hexdigest()
+        if actual_digest!=expected:fail('Content hash differs: '+relative)
+    print(json.dumps({'all_checks_passed':True,'file_count':len(records),'algorithm':'SHA-256','strict_file_set':True}))
 
-if __name__ == '__main__':
-    raise SystemExit(main())
+
+if __name__=='__main__':
+    main()

@@ -1,0 +1,69 @@
+{
+  "schema_version": "TASM-CA-1",
+  "scenario_id": "control_exact_near_tie",
+  "states": [
+    "a",
+    "b",
+    "c"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "denominator": 200000000000000000002,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 100000000000000000000,
+            "b": 100000000000000000002,
+            "c": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "denominator": 200000000000000000002,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 100000000000000000001,
+            "b": 100000000000000000001,
+            "c": 0
+          }
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "D": [
+      "a"
+    ],
+    "Q": [
+      "b"
+    ]
+  },
+  "priority": [
+    "U1",
+    "U2"
+  ],
+  "constraints": [],
+  "queries": [
+    {
+      "id": "near_tie",
+      "candidate": "D",
+      "reference": "Q",
+      "rule": {
+        "kind": "highest_k",
+        "k": 1
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    }
+  ],
+  "provenance": {
+    "evidence_class": "synthetic_correctness_control",
+    "not_OA_stress": true
+  }
+}

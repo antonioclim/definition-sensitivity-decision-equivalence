@@ -1,0 +1,84 @@
+{
+  "schema_version": "TASM-CA-1",
+  "scenario_id": "control_common_tie__U2_U1",
+  "method": "independent explicit enumeration with integer cross-product ordering",
+  "domain_tuples_examined": 1,
+  "feasible_world_count": 1,
+  "infeasible_tuple_count": 0,
+  "world_query_digest_sha256": "6495ea20fd7d91edda30ee35b62652b2630baa09e19e78725e870cfcb4e7fe94",
+  "queries": {
+    "broad_vs_narrow": {
+      "loss_values": [
+        "0"
+      ],
+      "normalised_loss_values": [
+        "0"
+      ],
+      "min_loss": "0",
+      "max_loss": "0",
+      "interval_hull": [
+        "0",
+        "0"
+      ],
+      "interval_hull_is_attainability_claim": false,
+      "witnesses": {
+        "0": {
+          "assignment": [
+            "o0",
+            "o0"
+          ],
+          "counts": {
+            "U1": {
+              "a": 2,
+              "b": 4,
+              "c": 4
+            },
+            "U2": {
+              "a": 2,
+              "b": 4,
+              "c": 4
+            }
+          },
+          "candidate": [
+            "U2"
+          ],
+          "reference": [
+            "U2"
+          ],
+          "fp": [],
+          "fn": [],
+          "loss": "0",
+          "rates_candidate": {
+            "U1": "3/5",
+            "U2": "3/5"
+          },
+          "rates_reference": {
+            "U1": "1/5",
+            "U2": "1/5"
+          }
+        }
+      },
+      "possible": {
+        "candidate": [
+          "U2"
+        ],
+        "reference": [
+          "U2"
+        ],
+        "fp": [],
+        "fn": []
+      },
+      "guaranteed": {
+        "candidate": [
+          "U2"
+        ],
+        "reference": [
+          "U2"
+        ],
+        "fp": [],
+        "fn": []
+      }
+    }
+  },
+  "runtime_seconds": 0.00010089200009133492
+}

@@ -1,0 +1,272 @@
+{
+  "status": "ALL_FROZEN_CASES_RETAINED",
+  "total": {
+    "scenarios": 841,
+    "worlds": 31411,
+    "queries": 7569,
+    "strict_vector_gap_queries": 1,
+    "strict_additional_rectangle_gap_queries": 83,
+    "same_all_three_spectra_queries": 7485,
+    "zero_loss_only_queries": 2523,
+    "nonzero_constant_loss_queries": 4881,
+    "variable_common_loss_queries": 165,
+    "variable_selected_pair_queries": 339,
+    "scenarios_with_vector_gap": 1,
+    "scenarios_with_additional_rectangle_gap": 27
+  },
+  "by_family": {
+    "observed_baseline": {
+      "scenarios": 1,
+      "worlds": 1,
+      "queries": 9,
+      "strict_vector_gap_queries": 0,
+      "strict_additional_rectangle_gap_queries": 0,
+      "same_all_three_spectra_queries": 9,
+      "zero_loss_only_queries": 3,
+      "nonzero_constant_loss_queries": 6,
+      "variable_common_loss_queries": 0,
+      "variable_selected_pair_queries": 0,
+      "scenarios_with_vector_gap": 0,
+      "scenarios_with_additional_rectangle_gap": 0
+    },
+    "dense_independent": {
+      "scenarios": 270,
+      "worlds": 20520,
+      "queries": 2430,
+      "strict_vector_gap_queries": 0,
+      "strict_additional_rectangle_gap_queries": 0,
+      "same_all_three_spectra_queries": 2430,
+      "zero_loss_only_queries": 810,
+      "nonzero_constant_loss_queries": 1615,
+      "variable_common_loss_queries": 5,
+      "variable_selected_pair_queries": 5,
+      "scenarios_with_vector_gap": 0,
+      "scenarios_with_additional_rectangle_gap": 0
+    },
+    "dense_conserved": {
+      "scenarios": 270,
+      "worlds": 3510,
+      "queries": 2430,
+      "strict_vector_gap_queries": 0,
+      "strict_additional_rectangle_gap_queries": 0,
+      "same_all_three_spectra_queries": 2430,
+      "zero_loss_only_queries": 810,
+      "nonzero_constant_loss_queries": 1615,
+      "variable_common_loss_queries": 5,
+      "variable_selected_pair_queries": 5,
+      "scenarios_with_vector_gap": 0,
+      "scenarios_with_additional_rectangle_gap": 0
+    },
+    "sparse_block": {
+      "scenarios": 270,
+      "worlds": 7290,
+      "queries": 2430,
+      "strict_vector_gap_queries": 1,
+      "strict_additional_rectangle_gap_queries": 0,
+      "same_all_three_spectra_queries": 2429,
+      "zero_loss_only_queries": 810,
+      "nonzero_constant_loss_queries": 1465,
+      "variable_common_loss_queries": 155,
+      "variable_selected_pair_queries": 329,
+      "scenarios_with_vector_gap": 1,
+      "scenarios_with_additional_rectangle_gap": 0
+    },
+    "sparse_synchronised": {
+      "scenarios": 30,
+      "worlds": 90,
+      "queries": 270,
+      "strict_vector_gap_queries": 0,
+      "strict_additional_rectangle_gap_queries": 83,
+      "same_all_three_spectra_queries": 187,
+      "zero_loss_only_queries": 90,
+      "nonzero_constant_loss_queries": 180,
+      "variable_common_loss_queries": 0,
+      "variable_selected_pair_queries": 0,
+      "scenarios_with_vector_gap": 0,
+      "scenarios_with_additional_rectangle_gap": 27
+    }
+  },
+  "baseline": {
+    "D1_vs_Q__below_one_quarter": {
+      "loss": "0",
+      "normalised_loss": "0",
+      "candidate": [],
+      "reference": [],
+      "fp": [],
+      "fn": []
+    },
+    "D1_vs_Q__highest_3": {
+      "loss": "6",
+      "normalised_loss": "2/9",
+      "candidate": [
+        "HR",
+        "LT",
+        "PL"
+      ],
+      "reference": [
+        "BG",
+        "HU",
+        "RO"
+      ],
+      "fp": [
+        "HR",
+        "LT",
+        "PL"
+      ],
+      "fn": [
+        "BG",
+        "HU",
+        "RO"
+      ]
+    },
+    "D1_vs_Q__lowest_3": {
+      "loss": "2",
+      "normalised_loss": "2/27",
+      "candidate": [
+        "DK",
+        "FR",
+        "LU"
+      ],
+      "reference": [
+        "BE",
+        "FR",
+        "LU"
+      ],
+      "fp": [
+        "DK"
+      ],
+      "fn": [
+        "BE"
+      ]
+    },
+    "D2_vs_Q__below_one_quarter": {
+      "loss": "0",
+      "normalised_loss": "0",
+      "candidate": [],
+      "reference": [],
+      "fp": [],
+      "fn": []
+    },
+    "D2_vs_Q__highest_3": {
+      "loss": "4",
+      "normalised_loss": "4/27",
+      "candidate": [
+        "FI",
+        "HU",
+        "NL"
+      ],
+      "reference": [
+        "BG",
+        "HU",
+        "RO"
+      ],
+      "fp": [
+        "FI",
+        "NL"
+      ],
+      "fn": [
+        "BG",
+        "RO"
+      ]
+    },
+    "D2_vs_Q__lowest_3": {
+      "loss": "4",
+      "normalised_loss": "4/27",
+      "candidate": [
+        "FR",
+        "GR",
+        "MT"
+      ],
+      "reference": [
+        "BE",
+        "FR",
+        "LU"
+      ],
+      "fp": [
+        "GR",
+        "MT"
+      ],
+      "fn": [
+        "BE",
+        "LU"
+      ]
+    },
+    "D3_vs_Q__below_one_quarter": {
+      "loss": "0",
+      "normalised_loss": "0",
+      "candidate": [],
+      "reference": [],
+      "fp": [],
+      "fn": []
+    },
+    "D3_vs_Q__highest_3": {
+      "loss": "4",
+      "normalised_loss": "4/27",
+      "candidate": [
+        "BG",
+        "FI",
+        "NL"
+      ],
+      "reference": [
+        "BG",
+        "HU",
+        "RO"
+      ],
+      "fp": [
+        "FI",
+        "NL"
+      ],
+      "fn": [
+        "HU",
+        "RO"
+      ]
+    },
+    "D3_vs_Q__lowest_3": {
+      "loss": "4",
+      "normalised_loss": "4/27",
+      "candidate": [
+        "CY",
+        "FR",
+        "GR"
+      ],
+      "reference": [
+        "BE",
+        "FR",
+        "LU"
+      ],
+      "fp": [
+        "CY",
+        "GR"
+      ],
+      "fn": [
+        "BE",
+        "LU"
+      ]
+    }
+  },
+  "first_strict_gap": [
+    "sparse_block__bronze_green__rho05__B02",
+    "D2_vs_Q__lowest_3"
+  ],
+  "first_sparse_strict_gap": [
+    "sparse_block__bronze_green__rho05__B02",
+    "D2_vs_Q__lowest_3"
+  ],
+  "strict_gap_cases": [
+    {
+      "scenario_id": "sparse_block__bronze_green__rho05__B02",
+      "query_id": "D2_vs_Q__lowest_3",
+      "common_losses": "4",
+      "vector_losses": "2|4"
+    }
+  ],
+  "threshold_null_queries": 2523,
+  "runtimes": {
+    "primary_all_outputs_wall_seconds": 102.817173765,
+    "primary_enumeration_seconds": 30.326070875999903,
+    "independent_reference_wall_seconds": 38.026320165000016
+  },
+  "interpretation": "Designed-grid counts only, not prevalence or probabilities. Comparator timings have different output/workflow scope and are not an efficiency benchmark.",
+  "protocol_sha256": "1aad8c774de8ebd80683d16802e81bfc61f14e2db0da4e44aa7389a9f8060ad1",
+  "input_index_sha256": "b17eae5ba6fa58ac677961731cb392b904bbf41b8620138c27d18b9cce130e44"
+}

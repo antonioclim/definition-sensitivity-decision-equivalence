@@ -1,3 +1,13 @@
-THIRD-PARTY COMPONENTS
+Retained upstream notices
+=========================
 
-The World Bank source notice is retained unchanged in WORLD_BANK_SOURCE_LICENSE.txt and applies only to its own source component. The seven historical Stata files are preserved in the scientific archive. The factual World Bank source-route record preserves the rights scope observed in the historical catalogue capture; the unchanged original capture remains in the private R19 source record. Source metadata terms do not grant rights over indexed article texts, restricted survey data or the whole mixed package. No new blanket licence has been assigned by this PC1 preparation.
+OpenAlex provider responses and metadata retain their recorded CC0 terms.
+Provider facts and metadata do not convey rights to indexed article full texts.
+
+The original World Bank source notice is retained verbatim for provenance.
+The seven upstream Stata source files are not included in this candidate.
+Neither this notice nor the author-owned code terms license controlled FAT
+microdata or protected source-level results. Those materials are excluded.
+
+Component-specific rights and the confirmed terms for later original author-owned work are
+distinguished in the root RIGHTS.md and RIGHTS_INVENTORY.json.

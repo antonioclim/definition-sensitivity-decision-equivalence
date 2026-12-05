@@ -1,0 +1,264 @@
+{
+  "schema_version": "TASM-CA-1",
+  "scenario_id": "control_threshold_quota_costs",
+  "method": "independent explicit enumeration with integer cross-product ordering",
+  "domain_tuples_examined": 1,
+  "feasible_world_count": 1,
+  "infeasible_tuple_count": 0,
+  "world_query_digest_sha256": "ec62d61dde9f785653961d965e0738401e740b535a1cfa5c9549f1285a3d4b15",
+  "queries": {
+    "strict_threshold_rational_cost": {
+      "loss_values": [
+        "29/21"
+      ],
+      "normalised_loss_values": [
+        "29/63"
+      ],
+      "min_loss": "29/21",
+      "max_loss": "29/21",
+      "interval_hull": [
+        "29/21",
+        "29/21"
+      ],
+      "interval_hull_is_attainability_claim": false,
+      "witnesses": {
+        "29/21": {
+          "assignment": [
+            "o0",
+            "o0",
+            "o0"
+          ],
+          "counts": {
+            "U1": {
+              "a": 6,
+              "b": 1,
+              "c": 3
+            },
+            "U2": {
+              "a": 1,
+              "b": 6,
+              "c": 3
+            },
+            "U3": {
+              "a": 5,
+              "b": 5,
+              "c": 0
+            }
+          },
+          "candidate": [
+            "U2"
+          ],
+          "reference": [
+            "U1"
+          ],
+          "fp": [
+            "U2"
+          ],
+          "fn": [
+            "U1"
+          ],
+          "loss": "29/21",
+          "rates_candidate": {
+            "U1": "3/5",
+            "U2": "1/10",
+            "U3": "1/2"
+          },
+          "rates_reference": {
+            "U1": "1/10",
+            "U2": "3/5",
+            "U3": "1/2"
+          }
+        }
+      },
+      "possible": {
+        "candidate": [
+          "U2"
+        ],
+        "reference": [
+          "U1"
+        ],
+        "fp": [
+          "U2"
+        ],
+        "fn": [
+          "U1"
+        ]
+      },
+      "guaranteed": {
+        "candidate": [
+          "U2"
+        ],
+        "reference": [
+          "U1"
+        ],
+        "fp": [
+          "U2"
+        ],
+        "fn": [
+          "U1"
+        ]
+      }
+    },
+    "zero_quota": {
+      "loss_values": [
+        "0"
+      ],
+      "normalised_loss_values": [
+        "0"
+      ],
+      "min_loss": "0",
+      "max_loss": "0",
+      "interval_hull": [
+        "0",
+        "0"
+      ],
+      "interval_hull_is_attainability_claim": false,
+      "witnesses": {
+        "0": {
+          "assignment": [
+            "o0",
+            "o0",
+            "o0"
+          ],
+          "counts": {
+            "U1": {
+              "a": 6,
+              "b": 1,
+              "c": 3
+            },
+            "U2": {
+              "a": 1,
+              "b": 6,
+              "c": 3
+            },
+            "U3": {
+              "a": 5,
+              "b": 5,
+              "c": 0
+            }
+          },
+          "candidate": [],
+          "reference": [],
+          "fp": [],
+          "fn": [],
+          "loss": "0",
+          "rates_candidate": {
+            "U1": "3/5",
+            "U2": "1/10",
+            "U3": "1/2"
+          },
+          "rates_reference": {
+            "U1": "1/10",
+            "U2": "3/5",
+            "U3": "1/2"
+          }
+        }
+      },
+      "possible": {
+        "candidate": [],
+        "reference": [],
+        "fp": [],
+        "fn": []
+      },
+      "guaranteed": {
+        "candidate": [],
+        "reference": [],
+        "fp": [],
+        "fn": []
+      }
+    },
+    "all_quota": {
+      "loss_values": [
+        "0"
+      ],
+      "normalised_loss_values": [
+        "0"
+      ],
+      "min_loss": "0",
+      "max_loss": "0",
+      "interval_hull": [
+        "0",
+        "0"
+      ],
+      "interval_hull_is_attainability_claim": false,
+      "witnesses": {
+        "0": {
+          "assignment": [
+            "o0",
+            "o0",
+            "o0"
+          ],
+          "counts": {
+            "U1": {
+              "a": 6,
+              "b": 1,
+              "c": 3
+            },
+            "U2": {
+              "a": 1,
+              "b": 6,
+              "c": 3
+            },
+            "U3": {
+              "a": 5,
+              "b": 5,
+              "c": 0
+            }
+          },
+          "candidate": [
+            "U1",
+            "U2",
+            "U3"
+          ],
+          "reference": [
+            "U1",
+            "U2",
+            "U3"
+          ],
+          "fp": [],
+          "fn": [],
+          "loss": "0",
+          "rates_candidate": {
+            "U1": "3/5",
+            "U2": "1/10",
+            "U3": "1/2"
+          },
+          "rates_reference": {
+            "U1": "1/10",
+            "U2": "3/5",
+            "U3": "1/2"
+          }
+        }
+      },
+      "possible": {
+        "candidate": [
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "reference": [
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "fp": [],
+        "fn": []
+      },
+      "guaranteed": {
+        "candidate": [
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "reference": [
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "fp": [],
+        "fn": []
+      }
+    }
+  },
+  "runtime_seconds": 0.000177315999962957
+}

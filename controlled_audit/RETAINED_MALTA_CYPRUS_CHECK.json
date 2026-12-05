@@ -1,0 +1,25 @@
+{
+  "evidence_class": "Retained OA result reconstructed, not a controlled empirical observation",
+  "countries": {
+    "MT": {
+      "N": 1039,
+      "D2_numerator": 770,
+      "D3_numerator": 828,
+      "bronze": 58,
+      "D2": "770/1039",
+      "D3": "828/1039"
+    },
+    "CY": {
+      "N": 5698,
+      "D2_numerator": 4240,
+      "D3_numerator": 4519,
+      "bronze": 279,
+      "D2": "2120/2849",
+      "D3": "4519/5698"
+    }
+  },
+  "CY_minus_MT_D2": "8950/2960111",
+  "CY_minus_MT_D3": "-22703/5920222",
+  "D2_gap_percentage_points": 0.3023535266076171,
+  "D3_gap_percentage_points": -0.3834822410375827
+}

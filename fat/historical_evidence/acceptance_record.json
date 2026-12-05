@@ -1,0 +1,74 @@
+{
+  "projection_notice": "Historical scientific evidence, not execution of the present packaging projection. Source identities and numerical results retain their original scope; administrative phase fields are omitted.",
+  "original_sha256": "5a040c22da7b1576aac81703bcef7c026b7eee01ed3f3d71a6dab179e3667e17",
+  "historical_record": {
+    "schema_version": "R14.1-FAT-acceptance-ledger-1.0",
+    "created_utc": "2026-11-11T21:57:12.599557+00:00",
+    "status": "PASS_NEW_RECONSTRUCTED_FAT_EXECUTION_AND_INDEPENDENT_REVIEW",
+    "acceptance_gates": {
+      "recovered_public_sources_match_frozen_registry": true,
+      "canonical_input_matches_registered_identity": true,
+      "numbered_amendment_precedes_new_FAT_parsing_and_calculation": true,
+      "unchanged_legacy_HTML_and_replay_adapter_pass": true,
+      "new_exact_reconstruction_reconciles_original_parser_and_released_rates": true,
+      "registered_P1_P2_and_S1_through_S5_executed": true,
+      "new_full_result_review_independent_of_producer_and_frozen_core_passes": true,
+      "shipped_minimal_dependency_tree_replayed": true,
+      "deterministic_private_results_match_between_two_new_executions": true
+    },
+    "new_numerical_blocks": {
+      "FAT_PRIMARY": "WITHHELD",
+      "FAT_SECONDARY_RULES_COSTS": "WITHHELD",
+      "FAT_MATCHED_ROW_WEIGHTING": "WITHHELD",
+      "FAT_TIES": "WITHHELD"
+    },
+    "exact_eligible_count": "WITHHELD",
+    "new_eligible_roster": "WITHHELD",
+    "protected_output_digests": "NOT_PUBLISHED",
+    "maximum_new_exact_numeric_residual": "0",
+    "maximum_legacy_replay_numeric_residual": 0,
+    "historical_producer_receipt_preserved": true,
+    "historical_producer_receipt_explanation": "The producer receipt describes its stage as awaiting independent review. It is preserved unchanged; this later ledger binds the completed independent review and portability comparison.",
+    "retention_deviation": {
+      "original_R14_bytes_recovered": false,
+      "status": "OPEN_ORIGINAL_ARTIFACT_RETENTION_FAILURE",
+      "recovery": "Newly executed R14.1, not replacement or backdating of original R14 evidence."
+    },
+    "release_status": "WITHHOLDING_PRESERVED_NO_NEW_RELEASE_CLEARANCE",
+    "new_MC_replications": 0,
+    "native_Windows_execution": false,
+    "native_browser_execution": false,
+    "unresolved_limits": [
+      "No complete cumulative non-reconstruction certification or permission to release the new FAT blocks.",
+      "The original R14 scripts, receipts and output bytes remain unavailable; prior descriptions are historical reports and do not establish recovered original bytes.",
+      "The Linux runtime evidence does not constitute native Windows or browser acceptance.",
+      "Manuscript integration, final journal compliance and Phase 3 are outside this recovery component."
+    ],
+    "historical_evidence_identities": {
+      "new_producer_execution": {
+        "filename": "R14_1_FAT_PUBLIC_EXECUTION_RECEIPT.json",
+        "sha256": "3d87c4d45d60704759d3ff8fbee2a65ceb6ff44988b5775aa4266525aa4b024c"
+      },
+      "portable_producer_execution": {
+        "filename": "R14_1_FAT_PORTABLE_EXECUTION_RECEIPT.json",
+        "sha256": "e2d7d77bdae9cee32cd66a862720c1338234e3c0ab77b66d9f394cd8bacff6cd"
+      },
+      "portable_private_file_comparison": {
+        "filename": "R14_1_FAT_PORTABLE_COMPARISON.json",
+        "sha256": "819aa26b17c5e2ed1b88ff7f1ca42a9cc7d3af16fd1d6a9b7cdde7213102e04c"
+      },
+      "independent_review": {
+        "filename": "R141_FAT_INDEPENDENT_REVIEW_PUBLIC.json",
+        "sha256": "be001527c84f23fcc57cc359afd3c2c92344b934e63c1b873fcce14da50f5086"
+      },
+      "source_identity_reconciliation": {
+        "filename": "R14_1_RECOVERED_SOURCE_IDENTITY_CHECKS.json",
+        "sha256": "3ff07e0bca75442c66d247fef7fa5f4aeac35394ce364efb1a4b116678f3888c"
+      },
+      "initial_local_recovery_inventory": {
+        "filename": "R14_1_LOCAL_RECOVERY_INVENTORY.json",
+        "sha256": "4d2a52164a3b7f5984ca733471e7e7f9a4ee131527f8d0d858dbdf0ab0540ee6"
+      }
+    }
+  }
+}

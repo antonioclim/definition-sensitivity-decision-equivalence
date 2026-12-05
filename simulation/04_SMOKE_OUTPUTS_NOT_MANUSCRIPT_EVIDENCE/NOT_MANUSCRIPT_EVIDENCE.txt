@@ -1,0 +1,1 @@
+These smoke outputs test execution mechanics and formal invariants only. They were generated after protocol freeze with 50 replications per selected cell and must not be cited as scientific evidence.

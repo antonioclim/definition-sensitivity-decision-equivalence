@@ -1,0 +1,36 @@
+{
+  "schema": "source-access-route-1",
+  "evidence_scope": "Factual projection of a retained historical catalogue capture; no new live verification.",
+  "source_capture_bytes": 3842,
+  "source_capture_sha256": "09ec27c967b1883779aa2d04bf3c86aaaeef558e3d8a370c62b3b684b375c59b",
+  "catalogue_id": 8209,
+  "catalogue_title": "Technology Sophistication Across Establishments",
+  "reference_id": "WLD_2019-2023_FAT_v01_M",
+  "doi": "10.48529/assd-3j65",
+  "doi_url": "https://doi.org/10.48529/assd-3j65",
+  "collection": "The Firm Adoption of Technology (FAT) Survey",
+  "producers": [
+    "Xavier Cirera",
+    "Diego Comin",
+    "Marcio Cruz"
+  ],
+  "get_microdata_url": "https://microdata.worldbank.org/catalog/8209/get-microdata",
+  "data_dictionary_url": "https://microdata.worldbank.org/catalog/8209/data-dictionary",
+  "historically_observed_access_route": "The retained get-microdata page required an account login and offered registration.",
+  "data_files_observed_in_historical_dictionary": [
+    {
+      "name": "fat0_raw_data_qje",
+      "cases": 21055,
+      "variables": 723
+    },
+    {
+      "name": "isic_data",
+      "cases": 21055,
+      "variables": 4
+    }
+  ],
+  "rights_scope": "The source catalogue carried the World Bank Group All Rights Reserved notice. This factual route record does not grant rights to catalogue text, microdata or other World Bank materials. Applicable source terms remain separate.",
+  "original_download_date_established": false,
+  "current_access_route_reverified": false,
+  "source_input_redistributed": false
+}

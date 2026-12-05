@@ -1,0 +1,1840 @@
+{
+  "schema_version": "TASM-CA-1",
+  "scenario_id": "sparse_synchronised__closed_gold__rho01__ALL27",
+  "states": [
+    "bronze",
+    "closed",
+    "diamond",
+    "gold",
+    "green",
+    "hybrid"
+  ],
+  "units": [
+    {
+      "id": "AT",
+      "denominator": 27537,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1346,
+            "closed": 4079,
+            "diamond": 2252,
+            "gold": 7981,
+            "green": 2181,
+            "hybrid": 9698
+          }
+        },
+        {
+          "id": "x137",
+          "counts": {
+            "bronze": 1346,
+            "closed": 4216,
+            "diamond": 2252,
+            "gold": 7844,
+            "green": 2181,
+            "hybrid": 9698
+          }
+        },
+        {
+          "id": "x274",
+          "counts": {
+            "bronze": 1346,
+            "closed": 4353,
+            "diamond": 2252,
+            "gold": 7707,
+            "green": 2181,
+            "hybrid": 9698
+          }
+        }
+      ]
+    },
+    {
+      "id": "BE",
+      "denominator": 34720,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 2498,
+            "closed": 5109,
+            "diamond": 3147,
+            "gold": 9668,
+            "green": 7357,
+            "hybrid": 6941
+          }
+        },
+        {
+          "id": "x173",
+          "counts": {
+            "bronze": 2498,
+            "closed": 5282,
+            "diamond": 3147,
+            "gold": 9495,
+            "green": 7357,
+            "hybrid": 6941
+          }
+        },
+        {
+          "id": "x346",
+          "counts": {
+            "bronze": 2498,
+            "closed": 5455,
+            "diamond": 3147,
+            "gold": 9322,
+            "green": 7357,
+            "hybrid": 6941
+          }
+        }
+      ]
+    },
+    {
+      "id": "BG",
+      "denominator": 8391,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1075,
+            "closed": 611,
+            "diamond": 3056,
+            "gold": 2068,
+            "green": 525,
+            "hybrid": 1056
+          }
+        },
+        {
+          "id": "x41",
+          "counts": {
+            "bronze": 1075,
+            "closed": 652,
+            "diamond": 3056,
+            "gold": 2027,
+            "green": 525,
+            "hybrid": 1056
+          }
+        },
+        {
+          "id": "x82",
+          "counts": {
+            "bronze": 1075,
+            "closed": 693,
+            "diamond": 3056,
+            "gold": 1986,
+            "green": 525,
+            "hybrid": 1056
+          }
+        }
+      ]
+    },
+    {
+      "id": "CY",
+      "denominator": 5698,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 279,
+            "closed": 1151,
+            "diamond": 952,
+            "gold": 1702,
+            "green": 595,
+            "hybrid": 1019
+          }
+        },
+        {
+          "id": "x28",
+          "counts": {
+            "bronze": 279,
+            "closed": 1179,
+            "diamond": 952,
+            "gold": 1674,
+            "green": 595,
+            "hybrid": 1019
+          }
+        },
+        {
+          "id": "x56",
+          "counts": {
+            "bronze": 279,
+            "closed": 1207,
+            "diamond": 952,
+            "gold": 1646,
+            "green": 595,
+            "hybrid": 1019
+          }
+        }
+      ]
+    },
+    {
+      "id": "CZ",
+      "denominator": 22338,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1314,
+            "closed": 3899,
+            "diamond": 3737,
+            "gold": 6210,
+            "green": 1838,
+            "hybrid": 5340
+          }
+        },
+        {
+          "id": "x111",
+          "counts": {
+            "bronze": 1314,
+            "closed": 4010,
+            "diamond": 3737,
+            "gold": 6099,
+            "green": 1838,
+            "hybrid": 5340
+          }
+        },
+        {
+          "id": "x222",
+          "counts": {
+            "bronze": 1314,
+            "closed": 4121,
+            "diamond": 3737,
+            "gold": 5988,
+            "green": 1838,
+            "hybrid": 5340
+          }
+        }
+      ]
+    },
+    {
+      "id": "DE",
+      "denominator": 160435,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 7409,
+            "closed": 28815,
+            "diamond": 11716,
+            "gold": 46801,
+            "green": 12847,
+            "hybrid": 52847
+          }
+        },
+        {
+          "id": "x802",
+          "counts": {
+            "bronze": 7409,
+            "closed": 29617,
+            "diamond": 11716,
+            "gold": 45999,
+            "green": 12847,
+            "hybrid": 52847
+          }
+        },
+        {
+          "id": "x1604",
+          "counts": {
+            "bronze": 7409,
+            "closed": 30419,
+            "diamond": 11716,
+            "gold": 45197,
+            "green": 12847,
+            "hybrid": 52847
+          }
+        }
+      ]
+    },
+    {
+      "id": "DK",
+      "denominator": 31805,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1740,
+            "closed": 5074,
+            "diamond": 2283,
+            "gold": 8694,
+            "green": 4017,
+            "hybrid": 9997
+          }
+        },
+        {
+          "id": "x159",
+          "counts": {
+            "bronze": 1740,
+            "closed": 5233,
+            "diamond": 2283,
+            "gold": 8535,
+            "green": 4017,
+            "hybrid": 9997
+          }
+        },
+        {
+          "id": "x318",
+          "counts": {
+            "bronze": 1740,
+            "closed": 5392,
+            "diamond": 2283,
+            "gold": 8376,
+            "green": 4017,
+            "hybrid": 9997
+          }
+        }
+      ]
+    },
+    {
+      "id": "EE",
+      "denominator": 3438,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 112,
+            "closed": 619,
+            "diamond": 593,
+            "gold": 1077,
+            "green": 316,
+            "hybrid": 721
+          }
+        },
+        {
+          "id": "x17",
+          "counts": {
+            "bronze": 112,
+            "closed": 636,
+            "diamond": 593,
+            "gold": 1060,
+            "green": 316,
+            "hybrid": 721
+          }
+        },
+        {
+          "id": "x34",
+          "counts": {
+            "bronze": 112,
+            "closed": 653,
+            "diamond": 593,
+            "gold": 1043,
+            "green": 316,
+            "hybrid": 721
+          }
+        }
+      ]
+    },
+    {
+      "id": "ES",
+      "denominator": 117936,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 5551,
+            "closed": 15949,
+            "diamond": 26964,
+            "gold": 31913,
+            "green": 10324,
+            "hybrid": 27235
+          }
+        },
+        {
+          "id": "x589",
+          "counts": {
+            "bronze": 5551,
+            "closed": 16538,
+            "diamond": 26964,
+            "gold": 31324,
+            "green": 10324,
+            "hybrid": 27235
+          }
+        },
+        {
+          "id": "x1178",
+          "counts": {
+            "bronze": 5551,
+            "closed": 17127,
+            "diamond": 26964,
+            "gold": 30735,
+            "green": 10324,
+            "hybrid": 27235
+          }
+        }
+      ]
+    },
+    {
+      "id": "FI",
+      "denominator": 22209,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 876,
+            "closed": 1745,
+            "diamond": 2936,
+            "gold": 6055,
+            "green": 1998,
+            "hybrid": 8599
+          }
+        },
+        {
+          "id": "x111",
+          "counts": {
+            "bronze": 876,
+            "closed": 1856,
+            "diamond": 2936,
+            "gold": 5944,
+            "green": 1998,
+            "hybrid": 8599
+          }
+        },
+        {
+          "id": "x222",
+          "counts": {
+            "bronze": 876,
+            "closed": 1967,
+            "diamond": 2936,
+            "gold": 5833,
+            "green": 1998,
+            "hybrid": 8599
+          }
+        }
+      ]
+    },
+    {
+      "id": "FR",
+      "denominator": 120036,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 11575,
+            "closed": 27479,
+            "diamond": 14552,
+            "gold": 25409,
+            "green": 18940,
+            "hybrid": 22081
+          }
+        },
+        {
+          "id": "x600",
+          "counts": {
+            "bronze": 11575,
+            "closed": 28079,
+            "diamond": 14552,
+            "gold": 24809,
+            "green": 18940,
+            "hybrid": 22081
+          }
+        },
+        {
+          "id": "x1200",
+          "counts": {
+            "bronze": 11575,
+            "closed": 28679,
+            "diamond": 14552,
+            "gold": 24209,
+            "green": 18940,
+            "hybrid": 22081
+          }
+        }
+      ]
+    },
+    {
+      "id": "GR",
+      "denominator": 21605,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1289,
+            "closed": 4323,
+            "diamond": 3363,
+            "gold": 7390,
+            "green": 1658,
+            "hybrid": 3582
+          }
+        },
+        {
+          "id": "x108",
+          "counts": {
+            "bronze": 1289,
+            "closed": 4431,
+            "diamond": 3363,
+            "gold": 7282,
+            "green": 1658,
+            "hybrid": 3582
+          }
+        },
+        {
+          "id": "x216",
+          "counts": {
+            "bronze": 1289,
+            "closed": 4539,
+            "diamond": 3363,
+            "gold": 7174,
+            "green": 1658,
+            "hybrid": 3582
+          }
+        }
+      ]
+    },
+    {
+      "id": "HR",
+      "denominator": 9966,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 529,
+            "closed": 1106,
+            "diamond": 3828,
+            "gold": 2673,
+            "green": 978,
+            "hybrid": 852
+          }
+        },
+        {
+          "id": "x49",
+          "counts": {
+            "bronze": 529,
+            "closed": 1155,
+            "diamond": 3828,
+            "gold": 2624,
+            "green": 978,
+            "hybrid": 852
+          }
+        },
+        {
+          "id": "x98",
+          "counts": {
+            "bronze": 529,
+            "closed": 1204,
+            "diamond": 3828,
+            "gold": 2575,
+            "green": 978,
+            "hybrid": 852
+          }
+        }
+      ]
+    },
+    {
+      "id": "HU",
+      "denominator": 18442,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1025,
+            "closed": 1530,
+            "diamond": 5786,
+            "gold": 5047,
+            "green": 940,
+            "hybrid": 4114
+          }
+        },
+        {
+          "id": "x92",
+          "counts": {
+            "bronze": 1025,
+            "closed": 1622,
+            "diamond": 5786,
+            "gold": 4955,
+            "green": 940,
+            "hybrid": 4114
+          }
+        },
+        {
+          "id": "x184",
+          "counts": {
+            "bronze": 1025,
+            "closed": 1714,
+            "diamond": 5786,
+            "gold": 4863,
+            "green": 940,
+            "hybrid": 4114
+          }
+        }
+      ]
+    },
+    {
+      "id": "IE",
+      "denominator": 17092,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1275,
+            "closed": 2926,
+            "diamond": 1396,
+            "gold": 5032,
+            "green": 1380,
+            "hybrid": 5083
+          }
+        },
+        {
+          "id": "x85",
+          "counts": {
+            "bronze": 1275,
+            "closed": 3011,
+            "diamond": 1396,
+            "gold": 4947,
+            "green": 1380,
+            "hybrid": 5083
+          }
+        },
+        {
+          "id": "x170",
+          "counts": {
+            "bronze": 1275,
+            "closed": 3096,
+            "diamond": 1396,
+            "gold": 4862,
+            "green": 1380,
+            "hybrid": 5083
+          }
+        }
+      ]
+    },
+    {
+      "id": "IT",
+      "denominator": 120498,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 6561,
+            "closed": 19358,
+            "diamond": 13510,
+            "gold": 38750,
+            "green": 11775,
+            "hybrid": 30544
+          }
+        },
+        {
+          "id": "x602",
+          "counts": {
+            "bronze": 6561,
+            "closed": 19960,
+            "diamond": 13510,
+            "gold": 38148,
+            "green": 11775,
+            "hybrid": 30544
+          }
+        },
+        {
+          "id": "x1204",
+          "counts": {
+            "bronze": 6561,
+            "closed": 20562,
+            "diamond": 13510,
+            "gold": 37546,
+            "green": 11775,
+            "hybrid": 30544
+          }
+        }
+      ]
+    },
+    {
+      "id": "LT",
+      "denominator": 6142,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 336,
+            "closed": 819,
+            "diamond": 1794,
+            "gold": 2155,
+            "green": 303,
+            "hybrid": 735
+          }
+        },
+        {
+          "id": "x30",
+          "counts": {
+            "bronze": 336,
+            "closed": 849,
+            "diamond": 1794,
+            "gold": 2125,
+            "green": 303,
+            "hybrid": 735
+          }
+        },
+        {
+          "id": "x60",
+          "counts": {
+            "bronze": 336,
+            "closed": 879,
+            "diamond": 1794,
+            "gold": 2095,
+            "green": 303,
+            "hybrid": 735
+          }
+        }
+      ]
+    },
+    {
+      "id": "LU",
+      "denominator": 2370,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 120,
+            "closed": 340,
+            "diamond": 188,
+            "gold": 624,
+            "green": 438,
+            "hybrid": 660
+          }
+        },
+        {
+          "id": "x11",
+          "counts": {
+            "bronze": 120,
+            "closed": 351,
+            "diamond": 188,
+            "gold": 613,
+            "green": 438,
+            "hybrid": 660
+          }
+        },
+        {
+          "id": "x22",
+          "counts": {
+            "bronze": 120,
+            "closed": 362,
+            "diamond": 188,
+            "gold": 602,
+            "green": 438,
+            "hybrid": 660
+          }
+        }
+      ]
+    },
+    {
+      "id": "LV",
+      "denominator": 2714,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 118,
+            "closed": 314,
+            "diamond": 747,
+            "gold": 988,
+            "green": 126,
+            "hybrid": 421
+          }
+        },
+        {
+          "id": "x13",
+          "counts": {
+            "bronze": 118,
+            "closed": 327,
+            "diamond": 747,
+            "gold": 975,
+            "green": 126,
+            "hybrid": 421
+          }
+        },
+        {
+          "id": "x26",
+          "counts": {
+            "bronze": 118,
+            "closed": 340,
+            "diamond": 747,
+            "gold": 962,
+            "green": 126,
+            "hybrid": 421
+          }
+        }
+      ]
+    },
+    {
+      "id": "MT",
+      "denominator": 1039,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 58,
+            "closed": 206,
+            "diamond": 190,
+            "gold": 314,
+            "green": 57,
+            "hybrid": 214
+          }
+        },
+        {
+          "id": "x5",
+          "counts": {
+            "bronze": 58,
+            "closed": 211,
+            "diamond": 190,
+            "gold": 309,
+            "green": 57,
+            "hybrid": 214
+          }
+        },
+        {
+          "id": "x10",
+          "counts": {
+            "bronze": 58,
+            "closed": 216,
+            "diamond": 190,
+            "gold": 304,
+            "green": 57,
+            "hybrid": 214
+          }
+        }
+      ]
+    },
+    {
+      "id": "NL",
+      "denominator": 59883,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 3058,
+            "closed": 4964,
+            "diamond": 3880,
+            "gold": 17512,
+            "green": 7791,
+            "hybrid": 22678
+          }
+        },
+        {
+          "id": "x299",
+          "counts": {
+            "bronze": 3058,
+            "closed": 5263,
+            "diamond": 3880,
+            "gold": 17213,
+            "green": 7791,
+            "hybrid": 22678
+          }
+        },
+        {
+          "id": "x598",
+          "counts": {
+            "bronze": 3058,
+            "closed": 5562,
+            "diamond": 3880,
+            "gold": 16914,
+            "green": 7791,
+            "hybrid": 22678
+          }
+        }
+      ]
+    },
+    {
+      "id": "PL",
+      "denominator": 69004,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 2951,
+            "closed": 8087,
+            "diamond": 25418,
+            "gold": 19450,
+            "green": 3611,
+            "hybrid": 9487
+          }
+        },
+        {
+          "id": "x345",
+          "counts": {
+            "bronze": 2951,
+            "closed": 8432,
+            "diamond": 25418,
+            "gold": 19105,
+            "green": 3611,
+            "hybrid": 9487
+          }
+        },
+        {
+          "id": "x690",
+          "counts": {
+            "bronze": 2951,
+            "closed": 8777,
+            "diamond": 25418,
+            "gold": 18760,
+            "green": 3611,
+            "hybrid": 9487
+          }
+        }
+      ]
+    },
+    {
+      "id": "PT",
+      "denominator": 33187,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1499,
+            "closed": 4451,
+            "diamond": 7876,
+            "gold": 9477,
+            "green": 2819,
+            "hybrid": 7065
+          }
+        },
+        {
+          "id": "x165",
+          "counts": {
+            "bronze": 1499,
+            "closed": 4616,
+            "diamond": 7876,
+            "gold": 9312,
+            "green": 2819,
+            "hybrid": 7065
+          }
+        },
+        {
+          "id": "x330",
+          "counts": {
+            "bronze": 1499,
+            "closed": 4781,
+            "diamond": 7876,
+            "gold": 9147,
+            "green": 2819,
+            "hybrid": 7065
+          }
+        }
+      ]
+    },
+    {
+      "id": "RO",
+      "denominator": 20743,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 2177,
+            "closed": 1816,
+            "diamond": 6112,
+            "gold": 7030,
+            "green": 809,
+            "hybrid": 2799
+          }
+        },
+        {
+          "id": "x103",
+          "counts": {
+            "bronze": 2177,
+            "closed": 1919,
+            "diamond": 6112,
+            "gold": 6927,
+            "green": 809,
+            "hybrid": 2799
+          }
+        },
+        {
+          "id": "x206",
+          "counts": {
+            "bronze": 2177,
+            "closed": 2022,
+            "diamond": 6112,
+            "gold": 6824,
+            "green": 809,
+            "hybrid": 2799
+          }
+        }
+      ]
+    },
+    {
+      "id": "SE",
+      "denominator": 41801,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 1918,
+            "closed": 4436,
+            "diamond": 3152,
+            "gold": 13242,
+            "green": 2601,
+            "hybrid": 16452
+          }
+        },
+        {
+          "id": "x209",
+          "counts": {
+            "bronze": 1918,
+            "closed": 4645,
+            "diamond": 3152,
+            "gold": 13033,
+            "green": 2601,
+            "hybrid": 16452
+          }
+        },
+        {
+          "id": "x418",
+          "counts": {
+            "bronze": 1918,
+            "closed": 4854,
+            "diamond": 3152,
+            "gold": 12824,
+            "green": 2601,
+            "hybrid": 16452
+          }
+        }
+      ]
+    },
+    {
+      "id": "SI",
+      "denominator": 7486,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 392,
+            "closed": 675,
+            "diamond": 1687,
+            "gold": 2331,
+            "green": 587,
+            "hybrid": 1814
+          }
+        },
+        {
+          "id": "x37",
+          "counts": {
+            "bronze": 392,
+            "closed": 712,
+            "diamond": 1687,
+            "gold": 2294,
+            "green": 587,
+            "hybrid": 1814
+          }
+        },
+        {
+          "id": "x74",
+          "counts": {
+            "bronze": 392,
+            "closed": 749,
+            "diamond": 1687,
+            "gold": 2257,
+            "green": 587,
+            "hybrid": 1814
+          }
+        }
+      ]
+    },
+    {
+      "id": "SK",
+      "denominator": 8329,
+      "options": [
+        {
+          "id": "x0",
+          "counts": {
+            "bronze": 543,
+            "closed": 1097,
+            "diamond": 2460,
+            "gold": 2561,
+            "green": 360,
+            "hybrid": 1308
+          }
+        },
+        {
+          "id": "x41",
+          "counts": {
+            "bronze": 543,
+            "closed": 1138,
+            "diamond": 2460,
+            "gold": 2520,
+            "green": 360,
+            "hybrid": 1308
+          }
+        },
+        {
+          "id": "x82",
+          "counts": {
+            "bronze": 543,
+            "closed": 1179,
+            "diamond": 2460,
+            "gold": 2479,
+            "green": 360,
+            "hybrid": 1308
+          }
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "D1": [
+      "gold",
+      "diamond"
+    ],
+    "D2": [
+      "gold",
+      "diamond",
+      "hybrid",
+      "green"
+    ],
+    "D3": [
+      "gold",
+      "diamond",
+      "hybrid",
+      "green",
+      "bronze"
+    ],
+    "Q": [
+      "gold",
+      "diamond",
+      "hybrid",
+      "bronze"
+    ]
+  },
+  "priority": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "constraints": [],
+  "queries": [
+    {
+      "id": "D1_vs_Q__lowest_3",
+      "candidate": "D1",
+      "reference": "Q",
+      "rule": {
+        "kind": "lowest_k",
+        "k": 3
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "D1_vs_Q__highest_3",
+      "candidate": "D1",
+      "reference": "Q",
+      "rule": {
+        "kind": "highest_k",
+        "k": 3
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "D1_vs_Q__below_one_quarter",
+      "candidate": "D1",
+      "reference": "Q",
+      "rule": {
+        "kind": "below",
+        "threshold": "1/4"
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "D2_vs_Q__lowest_3",
+      "candidate": "D2",
+      "reference": "Q",
+      "rule": {
+        "kind": "lowest_k",
+        "k": 3
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "D2_vs_Q__highest_3",
+      "candidate": "D2",
+      "reference": "Q",
+      "rule": {
+        "kind": "highest_k",
+        "k": 3
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "D2_vs_Q__below_one_quarter",
+      "candidate": "D2",
+      "reference": "Q",
+      "rule": {
+        "kind": "below",
+        "threshold": "1/4"
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "D3_vs_Q__lowest_3",
+      "candidate": "D3",
+      "reference": "Q",
+      "rule": {
+        "kind": "lowest_k",
+        "k": 3
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "D3_vs_Q__highest_3",
+      "candidate": "D3",
+      "reference": "Q",
+      "rule": {
+        "kind": "highest_k",
+        "k": 3
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "D3_vs_Q__below_one_quarter",
+      "candidate": "D3",
+      "reference": "Q",
+      "rule": {
+        "kind": "below",
+        "threshold": "1/4"
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    }
+  ],
+  "allowed_assignments": [
+    {
+      "AT": "x0",
+      "BE": "x0",
+      "BG": "x0",
+      "CY": "x0",
+      "CZ": "x0",
+      "DE": "x0",
+      "DK": "x0",
+      "EE": "x0",
+      "ES": "x0",
+      "FI": "x0",
+      "FR": "x0",
+      "GR": "x0",
+      "HR": "x0",
+      "HU": "x0",
+      "IE": "x0",
+      "IT": "x0",
+      "LT": "x0",
+      "LU": "x0",
+      "LV": "x0",
+      "MT": "x0",
+      "NL": "x0",
+      "PL": "x0",
+      "PT": "x0",
+      "RO": "x0",
+      "SE": "x0",
+      "SI": "x0",
+      "SK": "x0"
+    },
+    {
+      "AT": "x137",
+      "BE": "x173",
+      "BG": "x41",
+      "CY": "x28",
+      "CZ": "x111",
+      "DE": "x802",
+      "DK": "x159",
+      "EE": "x17",
+      "ES": "x589",
+      "FI": "x111",
+      "FR": "x600",
+      "GR": "x108",
+      "HR": "x49",
+      "HU": "x92",
+      "IE": "x85",
+      "IT": "x602",
+      "LT": "x30",
+      "LU": "x11",
+      "LV": "x13",
+      "MT": "x5",
+      "NL": "x299",
+      "PL": "x345",
+      "PT": "x165",
+      "RO": "x103",
+      "SE": "x209",
+      "SI": "x37",
+      "SK": "x41"
+    },
+    {
+      "AT": "x274",
+      "BE": "x346",
+      "BG": "x82",
+      "CY": "x56",
+      "CZ": "x222",
+      "DE": "x1604",
+      "DK": "x318",
+      "EE": "x34",
+      "ES": "x1178",
+      "FI": "x222",
+      "FR": "x1200",
+      "GR": "x216",
+      "HR": "x98",
+      "HU": "x184",
+      "IE": "x170",
+      "IT": "x1204",
+      "LT": "x60",
+      "LU": "x22",
+      "LV": "x26",
+      "MT": "x10",
+      "NL": "x598",
+      "PL": "x690",
+      "PT": "x330",
+      "RO": "x206",
+      "SE": "x418",
+      "SI": "x74",
+      "SK": "x82"
+    }
+  ],
+  "provenance": {
+    "family": "sparse_synchronised",
+    "category_pair": [
+      "closed",
+      "gold"
+    ],
+    "level": "1/100",
+    "block_id": "ALL27",
+    "active_units": [
+      "AT",
+      "BE",
+      "BG",
+      "CY",
+      "CZ",
+      "DE",
+      "DK",
+      "EE",
+      "ES",
+      "FI",
+      "FR",
+      "GR",
+      "HR",
+      "HU",
+      "IE",
+      "IT",
+      "LT",
+      "LU",
+      "LV",
+      "MT",
+      "NL",
+      "PL",
+      "PT",
+      "RO",
+      "SE",
+      "SI",
+      "SK"
+    ],
+    "evidence_class": "controlled_constructed_stress",
+    "protocol_sha256": "1aad8c774de8ebd80683d16802e81bfc61f14e2db0da4e44aa7389a9f8060ad1",
+    "mask_records": [
+      {
+        "unit": "AT",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 4216,
+        "original_b": 7844,
+        "requested_per_category": 137,
+        "m": 137,
+        "pool": 274,
+        "actual_masked_fraction": "2/201",
+        "cap_active": false,
+        "support_x": [
+          0,
+          137,
+          274
+        ],
+        "observed_option": "x137"
+      },
+      {
+        "unit": "BE",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 5282,
+        "original_b": 9495,
+        "requested_per_category": 173,
+        "m": 173,
+        "pool": 346,
+        "actual_masked_fraction": "173/17360",
+        "cap_active": false,
+        "support_x": [
+          0,
+          173,
+          346
+        ],
+        "observed_option": "x173"
+      },
+      {
+        "unit": "BG",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 652,
+        "original_b": 2027,
+        "requested_per_category": 41,
+        "m": 41,
+        "pool": 82,
+        "actual_masked_fraction": "82/8391",
+        "cap_active": false,
+        "support_x": [
+          0,
+          41,
+          82
+        ],
+        "observed_option": "x41"
+      },
+      {
+        "unit": "CY",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 1179,
+        "original_b": 1674,
+        "requested_per_category": 28,
+        "m": 28,
+        "pool": 56,
+        "actual_masked_fraction": "4/407",
+        "cap_active": false,
+        "support_x": [
+          0,
+          28,
+          56
+        ],
+        "observed_option": "x28"
+      },
+      {
+        "unit": "CZ",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 4010,
+        "original_b": 6099,
+        "requested_per_category": 111,
+        "m": 111,
+        "pool": 222,
+        "actual_masked_fraction": "37/3723",
+        "cap_active": false,
+        "support_x": [
+          0,
+          111,
+          222
+        ],
+        "observed_option": "x111"
+      },
+      {
+        "unit": "DE",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 29617,
+        "original_b": 45999,
+        "requested_per_category": 802,
+        "m": 802,
+        "pool": 1604,
+        "actual_masked_fraction": "1604/160435",
+        "cap_active": false,
+        "support_x": [
+          0,
+          802,
+          1604
+        ],
+        "observed_option": "x802"
+      },
+      {
+        "unit": "DK",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 5233,
+        "original_b": 8535,
+        "requested_per_category": 159,
+        "m": 159,
+        "pool": 318,
+        "actual_masked_fraction": "318/31805",
+        "cap_active": false,
+        "support_x": [
+          0,
+          159,
+          318
+        ],
+        "observed_option": "x159"
+      },
+      {
+        "unit": "EE",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 636,
+        "original_b": 1060,
+        "requested_per_category": 17,
+        "m": 17,
+        "pool": 34,
+        "actual_masked_fraction": "17/1719",
+        "cap_active": false,
+        "support_x": [
+          0,
+          17,
+          34
+        ],
+        "observed_option": "x17"
+      },
+      {
+        "unit": "ES",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 16538,
+        "original_b": 31324,
+        "requested_per_category": 589,
+        "m": 589,
+        "pool": 1178,
+        "actual_masked_fraction": "589/58968",
+        "cap_active": false,
+        "support_x": [
+          0,
+          589,
+          1178
+        ],
+        "observed_option": "x589"
+      },
+      {
+        "unit": "FI",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 1856,
+        "original_b": 5944,
+        "requested_per_category": 111,
+        "m": 111,
+        "pool": 222,
+        "actual_masked_fraction": "74/7403",
+        "cap_active": false,
+        "support_x": [
+          0,
+          111,
+          222
+        ],
+        "observed_option": "x111"
+      },
+      {
+        "unit": "FR",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 28079,
+        "original_b": 24809,
+        "requested_per_category": 600,
+        "m": 600,
+        "pool": 1200,
+        "actual_masked_fraction": "100/10003",
+        "cap_active": false,
+        "support_x": [
+          0,
+          600,
+          1200
+        ],
+        "observed_option": "x600"
+      },
+      {
+        "unit": "GR",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 4431,
+        "original_b": 7282,
+        "requested_per_category": 108,
+        "m": 108,
+        "pool": 216,
+        "actual_masked_fraction": "216/21605",
+        "cap_active": false,
+        "support_x": [
+          0,
+          108,
+          216
+        ],
+        "observed_option": "x108"
+      },
+      {
+        "unit": "HR",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 1155,
+        "original_b": 2624,
+        "requested_per_category": 49,
+        "m": 49,
+        "pool": 98,
+        "actual_masked_fraction": "49/4983",
+        "cap_active": false,
+        "support_x": [
+          0,
+          49,
+          98
+        ],
+        "observed_option": "x49"
+      },
+      {
+        "unit": "HU",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 1622,
+        "original_b": 4955,
+        "requested_per_category": 92,
+        "m": 92,
+        "pool": 184,
+        "actual_masked_fraction": "92/9221",
+        "cap_active": false,
+        "support_x": [
+          0,
+          92,
+          184
+        ],
+        "observed_option": "x92"
+      },
+      {
+        "unit": "IE",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 3011,
+        "original_b": 4947,
+        "requested_per_category": 85,
+        "m": 85,
+        "pool": 170,
+        "actual_masked_fraction": "85/8546",
+        "cap_active": false,
+        "support_x": [
+          0,
+          85,
+          170
+        ],
+        "observed_option": "x85"
+      },
+      {
+        "unit": "IT",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 19960,
+        "original_b": 38148,
+        "requested_per_category": 602,
+        "m": 602,
+        "pool": 1204,
+        "actual_masked_fraction": "86/8607",
+        "cap_active": false,
+        "support_x": [
+          0,
+          602,
+          1204
+        ],
+        "observed_option": "x602"
+      },
+      {
+        "unit": "LT",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 849,
+        "original_b": 2125,
+        "requested_per_category": 30,
+        "m": 30,
+        "pool": 60,
+        "actual_masked_fraction": "30/3071",
+        "cap_active": false,
+        "support_x": [
+          0,
+          30,
+          60
+        ],
+        "observed_option": "x30"
+      },
+      {
+        "unit": "LU",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 351,
+        "original_b": 613,
+        "requested_per_category": 11,
+        "m": 11,
+        "pool": 22,
+        "actual_masked_fraction": "11/1185",
+        "cap_active": false,
+        "support_x": [
+          0,
+          11,
+          22
+        ],
+        "observed_option": "x11"
+      },
+      {
+        "unit": "LV",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 327,
+        "original_b": 975,
+        "requested_per_category": 13,
+        "m": 13,
+        "pool": 26,
+        "actual_masked_fraction": "13/1357",
+        "cap_active": false,
+        "support_x": [
+          0,
+          13,
+          26
+        ],
+        "observed_option": "x13"
+      },
+      {
+        "unit": "MT",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 211,
+        "original_b": 309,
+        "requested_per_category": 5,
+        "m": 5,
+        "pool": 10,
+        "actual_masked_fraction": "10/1039",
+        "cap_active": false,
+        "support_x": [
+          0,
+          5,
+          10
+        ],
+        "observed_option": "x5"
+      },
+      {
+        "unit": "NL",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 5263,
+        "original_b": 17213,
+        "requested_per_category": 299,
+        "m": 299,
+        "pool": 598,
+        "actual_masked_fraction": "598/59883",
+        "cap_active": false,
+        "support_x": [
+          0,
+          299,
+          598
+        ],
+        "observed_option": "x299"
+      },
+      {
+        "unit": "PL",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 8432,
+        "original_b": 19105,
+        "requested_per_category": 345,
+        "m": 345,
+        "pool": 690,
+        "actual_masked_fraction": "345/34502",
+        "cap_active": false,
+        "support_x": [
+          0,
+          345,
+          690
+        ],
+        "observed_option": "x345"
+      },
+      {
+        "unit": "PT",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 4616,
+        "original_b": 9312,
+        "requested_per_category": 165,
+        "m": 165,
+        "pool": 330,
+        "actual_masked_fraction": "30/3017",
+        "cap_active": false,
+        "support_x": [
+          0,
+          165,
+          330
+        ],
+        "observed_option": "x165"
+      },
+      {
+        "unit": "RO",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 1919,
+        "original_b": 6927,
+        "requested_per_category": 103,
+        "m": 103,
+        "pool": 206,
+        "actual_masked_fraction": "206/20743",
+        "cap_active": false,
+        "support_x": [
+          0,
+          103,
+          206
+        ],
+        "observed_option": "x103"
+      },
+      {
+        "unit": "SE",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 4645,
+        "original_b": 13033,
+        "requested_per_category": 209,
+        "m": 209,
+        "pool": 418,
+        "actual_masked_fraction": "418/41801",
+        "cap_active": false,
+        "support_x": [
+          0,
+          209,
+          418
+        ],
+        "observed_option": "x209"
+      },
+      {
+        "unit": "SI",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 712,
+        "original_b": 2294,
+        "requested_per_category": 37,
+        "m": 37,
+        "pool": 74,
+        "actual_masked_fraction": "37/3743",
+        "cap_active": false,
+        "support_x": [
+          0,
+          37,
+          74
+        ],
+        "observed_option": "x37"
+      },
+      {
+        "unit": "SK",
+        "category_a": "closed",
+        "category_b": "gold",
+        "original_a": 1138,
+        "original_b": 2520,
+        "requested_per_category": 41,
+        "m": 41,
+        "pool": 82,
+        "actual_masked_fraction": "82/8329",
+        "cap_active": false,
+        "support_x": [
+          0,
+          41,
+          82
+        ],
+        "observed_option": "x41"
+      }
+    ]
+  }
+}

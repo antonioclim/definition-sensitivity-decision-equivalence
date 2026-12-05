@@ -1,0 +1,95 @@
+{
+  "schema_version": "TASM-CA-1",
+  "scenario_id": "control_cross_unit_dependence",
+  "states": [
+    "a",
+    "b",
+    "c"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "denominator": 10,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 0,
+            "b": 0,
+            "c": 10
+          }
+        },
+        {
+          "id": "o1",
+          "counts": {
+            "a": 10,
+            "b": 0,
+            "c": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "denominator": 10,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 0,
+            "b": 0,
+            "c": 10
+          }
+        },
+        {
+          "id": "o1",
+          "counts": {
+            "a": 10,
+            "b": 0,
+            "c": 0
+          }
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "D1": [
+      "a"
+    ],
+    "D2": [
+      "a"
+    ]
+  },
+  "priority": [
+    "U1",
+    "U2"
+  ],
+  "constraints": [],
+  "queries": [
+    {
+      "id": "same_definition",
+      "candidate": "D2",
+      "reference": "D1",
+      "rule": {
+        "kind": "highest_k",
+        "k": 1
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    }
+  ],
+  "provenance": {
+    "evidence_class": "synthetic_correctness_control",
+    "not_OA_stress": true
+  },
+  "allowed_assignments": [
+    {
+      "U1": "o0",
+      "U2": "o0"
+    },
+    {
+      "U1": "o1",
+      "U2": "o1"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "version": "1.1.0",
+  "status": "UNRELEASED",
+  "published": false,
+  "new_DOI_assigned": false,
+  "new_release_date_asserted": false,
+  "scientific_design_changed": false,
+  "original_frozen_simulation_replicated_for_packaging": false,
+  "controlled_microdata_executed_for_packaging": false,
+  "historical_DOI_scope": "The retained Zenodo record export identifies 10.5281/zenodo.24213372 as published version 1.0.0 in the series with concept DOI 10.5281/zenodo.24213371. Neither identifier is a version DOI for 1.1.0. No new record, version DOI or publication is asserted."
+}

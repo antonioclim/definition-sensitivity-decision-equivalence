@@ -1,0 +1,31 @@
+{
+  "data": {
+    "retained_csv_hashes": 10,
+    "event_fractions_reconciled": 7,
+    "source_linked_mark_values": 31,
+    "country_rows": 27,
+    "exact_rate_checks": 108,
+    "semantic_comparisons": 3,
+    "selected_set_and_loss_checks": 12,
+    "strict_rank_boundaries": 8,
+    "all_threshold_sets_empty": true,
+    "identity_substitutions_preserved": true
+  },
+  "native_editability": {
+    "all_five_loaded_resaved_and_vector_exported": true,
+    "text_and_rectangle_edits_survive_on_disposable_copies": true,
+    "mode": "LibreOffice Draw headless",
+    "native_text_frames": 185,
+    "native_objects": 773
+  },
+  "standalone_rebuild": {
+    "complete_source_tree_unchanged": true,
+    "scientific_scenes_and_exact_derived_tables_match": true,
+    "raster_outputs_match_between_two_builds": true
+  },
+  "visual_inspection": {
+    "all_five_vector_export_previews_checked": true,
+    "native_figure5_export_checked": true
+  },
+  "scope": "Retained figure source and export verification. No data acquisition or simulation rerun."
+}

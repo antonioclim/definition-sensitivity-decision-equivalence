@@ -1,289 +1,196 @@
 #!/usr/bin/env python3
-"""Verify preserved figure values, native ODG structure and isolated object edits.
+"""Check retained data, figure marks and native/vector export structure.
 
-The edit probes modify disposable copies, then actually reopen/save/export each
-copy with Linux LibreOffice. Original delivery files are never modified.
-This is not a Windows GUI certification or a scientific rerun.
+This verifier does not import the plotting code. Rank selections use integer
+cross-multiplication. Use --exports for a freshly rebuilt output directory;
+without it the packaged native, SVG and 1200 dpi PNG files are checked.
 """
 from __future__ import annotations
+
 import argparse
-import copy
-import csv
 from collections import Counter
+import csv
+from decimal import Decimal, ROUND_HALF_EVEN, localcontext
 from fractions import Fraction
+from functools import cmp_to_key
 import hashlib
 import json
+import math
 from pathlib import Path
 import re
-import shutil
-import subprocess
-from zipfile import ZipFile, ZIP_DEFLATED
-from lxml import etree as E
-import fitz
+from xml.etree import ElementTree as ET
+from zipfile import ZipFile
 
 ROOT=Path(__file__).resolve().parents[1]
-NS={
- 'office':'urn:oasis:names:tc:opendocument:xmlns:office:1.0',
- 'style':'urn:oasis:names:tc:opendocument:xmlns:style:1.0',
- 'draw':'urn:oasis:names:tc:opendocument:xmlns:drawing:1.0',
- 'text':'urn:oasis:names:tc:opendocument:xmlns:text:1.0',
- 'svg':'urn:oasis:names:tc:opendocument:xmlns:svg-compatible:1.0',
- 'fo':'urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0',
- 'xlink':'http://www.w3.org/1999/xlink',
-}
-def q(s):
- a,b=s.split(':',1); return '{'+NS[a]+'}'+b
-def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
-def write_json(p,d): Path(p).write_text(json.dumps(d,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-def length(s):
- m=re.fullmatch(r'([-+0-9.]+)(cm|mm|in|pt)',s)
- if not m: raise ValueError(s)
- return float(m.group(1))*{'cm':10,'mm':1,'in':25.4,'pt':25.4/72}[m.group(2)]
+SVG='http://www.w3.org/2000/svg'
+ODF_DRAW='urn:oasis:names:tc:opendocument:xmlns:drawing:1.0'
+ODF_TEXT='urn:oasis:names:tc:opendocument:xmlns:text:1.0'
+STATES=('closed','bronze','green','hybrid','gold','diamond')
+POSITIVE={'D1':{'gold','diamond'},'D2':{'gold','diamond','hybrid','green'},
+          'D3':{'gold','diamond','hybrid','green','bronze'},'Q':{'gold','diamond','hybrid','bronze'}}
+PRIORITY='AT BE BG CY CZ DE DK EE ES FI FR GR HR HU IE IT LT LU LV MT NL PL PT RO SE SI SK'.split()
 
-class Native:
- def __init__(self,path):
-  self.path=Path(path)
-  with ZipFile(path) as z:
-   assert z.testzip() is None
-   self.members={n:z.read(n) for n in z.namelist()}
-  self.content=E.fromstring(self.members['content.xml'])
-  self.styles=E.fromstring(self.members['styles.xml'])
-  self.objects=self.content.xpath('//draw:page//*[@draw:name and not(self::draw:g)]',namespaces=NS)
-  self.by_id={o.get(q('draw:name')):o for o in self.objects}
-  assert len(self.objects)==len(self.by_id)
-  self.refresh_styles()
 
- def refresh_styles(self):
-  self.stylemap={s.get(q('style:name')):s for r in [self.styles,self.content]
-                 for s in r.xpath('//style:style',namespaces=NS)}
+def require(condition,message):
+    if not condition:
+        raise ValueError(message)
 
- def props(self,name,kind):
-  result={}; seen=set()
-  def walk(n):
-   if not n or n in seen: return
-   seen.add(n); s=self.stylemap[n]
-   walk(s.get(q('style:parent-style-name')))
-   for c in s.findall(q('style:'+kind+'-properties')): result.update(c.attrib)
-  walk(name)
-  return result
 
- def text(self,o):
-  return ' '.join(''.join(o.itertext()).split())
+def csv_rows(name):
+    with (ROOT/'data'/name).open(newline='',encoding='utf-8') as file:
+        return list(csv.DictReader(file))
 
- def geometry(self,o):
-  return {E.QName(k).localname:length(v) for k,v in o.attrib.items()
-          if k in [q('svg:'+x) for x in ('x','y','width','height','x1','y1','x2','y2')]}
 
- def effective(self,o):
-  name=o.get(q('draw:style-name'))
-  result={'attributes':dict(o.attrib),'text':self.text(o),'graphic':self.props(name,'graphic'),
-          'paragraph':self.props(name,'paragraph'),'text_properties':self.props(name,'text')}
-  for p in o.xpath('.//text:p',namespaces=NS):
-   if p.get(q('text:style-name')):
-    result['paragraph'].update(self.props(p.get(q('text:style-name')),'paragraph'))
-    result['text_properties'].update(self.props(p.get(q('text:style-name')),'text'))
-   for sp in p.xpath('.//text:span',namespaces=NS):
-    if sp.get(q('text:style-name')):
-     result['text_properties'].update(self.props(sp.get(q('text:style-name')),'text'))
-  return result
+def fixed6(x):
+    with localcontext() as context:
+        context.prec=max(60,len(str(x.numerator))+len(str(x.denominator)))
+        return str((Decimal(x.numerator)/Decimal(x.denominator)).quantize(Decimal('.000001'),rounding=ROUND_HALF_EVEN))
 
- def fingerprints(self):
-  return {key:hashlib.sha256(json.dumps(self.effective(o),sort_keys=True).encode()).hexdigest()
-          for key,o in self.by_id.items()}
 
- def write(self,path):
-  self.members['content.xml']=E.tostring(self.content,encoding='utf-8',xml_declaration=True)
-  self.members['styles.xml']=E.tostring(self.styles,encoding='utf-8',xml_declaration=True)
-  with ZipFile(path,'w',ZIP_DEFLATED) as z:
-   for name,data in self.members.items():
-    z.writestr(name,data,compress_type=0 if name=='mimetype' else ZIP_DEFLATED)
+def verify_data():
+    expected=json.loads((ROOT/'SOURCE_DATA_SHA256.json').read_text())
+    require(len(expected)==10,'Expected ten retained figure input/derived CSV files.')
+    for relative,digest in expected.items():
+        path=ROOT/relative
+        require(path.is_file() and hashlib.sha256(path.read_bytes()).hexdigest()==digest,f'Retained data changed or missing: {relative}')
+    event_rows=csv_rows('Figure_2_ablation_event_frequencies.csv')
+    require(len(event_rows)==7,'Expected seven overlapping deterministic event fractions.')
+    for row in event_rows:
+        exact=Fraction(int(row['events']),int(row['cases']))
+        recorded=Fraction(row['fraction'])
+        require(abs(exact-recorded)<=Fraction(1,10**10),'Rounded event fraction does not reconcile with integer numerator and denominator.')
+    require(sorted(Counter(int(r['cases']) for r in event_rows).items())==[(1728,3),(8640,4)],'Deterministic event denominator scopes changed.')
+    traced=0
+    for number in range(1,5):
+        scene=json.loads((ROOT/'reference_scenes'/f'Figure{number}.json').read_text())
+        objects={o['id']:o for o in scene['objects']}
+        require(len(objects)==scene['object_count']==len(scene['objects']),'Duplicate object identity in retained scene.')
+        for value in scene['value_trace']:
+            source=value['source']; row=csv_rows(source['source_file'])[source['row_index_zero_based']]
+            exact=Fraction(row[source['field']])
+            require(exact==Fraction(value['source_exact']),'Trace value differs from retained CSV.')
+            obj=objects[value['object_id']]; transform=value['geometry_transform']; prop=transform['property']
+            if prop in ('width','height'):
+                correct=float(exact)*transform['axis_span_mm']/float(Fraction(transform['axis_maximum']))
+                require(math.isclose(obj[prop],correct,rel_tol=0,abs_tol=1e-10),'Data mark length differs from its scale mapping.')
+            elif prop=='centre_x':
+                correct=transform['axis_origin_mm']+float(exact)*transform['axis_span_mm']/float(Fraction(transform['axis_maximum']))
+                require(math.isclose(obj['x']+obj['width']/2,correct,rel_tol=0,abs_tol=1e-10),'Data mark location differs from its scale mapping.')
+            elif prop=='text':
+                require(obj['text']==f'MAE {float(exact):.3f}','Displayed MAE does not match three-decimal rounding.')
+            else:
+                raise ValueError(f'Unsupported trace transformation: {prop}')
+            traced+=1
+    require(traced==31,'Expected 31 source-linked values in Figures 2–4.')
 
-def resolve_source(row):
- src=row['source']; p=ROOT/'SOURCE_DATA'/src['source_file']
- if 'json_path' in src:
-  current=json.loads(p.read_text())
-  for token in src['json_path'].strip('/').split('/'):
-   current=current[int(token)] if isinstance(current,list) else current[token]
-  return str(current)
- with p.open(encoding='utf-8',newline='') as f:
-  return list(csv.DictReader(f))[src['row_index_zero_based']][src['field']]
+    rows=csv_rows('Figure5_country_counts.csv')
+    require(len(rows)==27 and sorted(r['country'] for r in rows)==PRIORITY,'Retained country roster changed.')
+    counts={r['country']:{s:int(r[s]) for s in STATES} for r in rows}
+    denominator={c:sum(row.values()) for c,row in counts.items()}
+    require(all(v>=0 for r in counts.values() for v in r.values()),'Negative state count.')
+    require(all(int(r['denominator'])==denominator[r['country']]>0 and int(r['unresolved_total'])==0 for r in rows),'Country denominator or unresolved count changed.')
+    numerator={d:{c:sum(counts[c][s] for s in positive) for c in PRIORITY} for d,positive in POSITIVE.items()}
+    selections={}; boundary_checks=0
+    for definition in POSITIVE:
+        for direction in ('lowest_3','highest_3'):
+            sign=1 if direction=='lowest_3' else -1
+            def compare(c1,c2):
+                difference=sign*(numerator[definition][c1]*denominator[c2]-numerator[definition][c2]*denominator[c1])
+                return (difference>0)-(difference<0) or (c1>c2)-(c1<c2)
+            order=sorted(PRIORITY,key=cmp_to_key(compare))
+            selections[direction,definition]=set(order[:3])
+            require(numerator[definition][order[2]]*denominator[order[3]]!=numerator[definition][order[3]]*denominator[order[2]],'Rank selection boundary is tied.')
+            boundary_checks+=1
+        selections['below_one_quarter',definition]={c for c in PRIORITY if 4*numerator[definition][c]<denominator[c]}
+    rate_rows=csv_rows('Figure5_rates.csv')
+    require(len(rate_rows)==108 and len({(r['definition'],r['country']) for r in rate_rows})==108,'Expected 108 distinct retained rates.')
+    for row in rate_rows:
+        exact=Fraction(numerator[row['definition']][row['country']],denominator[row['country']])
+        require(Fraction(row['rate_exact'])==exact and row['rate_decimal6']==fixed6(exact),'Rate or decimal display differs.')
+    semantic_rows=csv_rows('Figure5_semantic_loss.csv')
+    require(len(semantic_rows)==3,'Expected three semantic comparisons.')
+    for row in semantic_rows:
+        definition=row['definition']
+        fp=POSITIVE[definition]-POSITIVE['Q']; fn=POSITIVE['Q']-POSITIVE[definition]
+        a=sum((Fraction(sum(counts[c][s] for s in fp),denominator[c]) for c in PRIORITY),Fraction())/27
+        b=sum((Fraction(sum(counts[c][s] for s in fn),denominator[c]) for c in PRIORITY),Fraction())/27
+        require(a==Fraction(row['false_inclusion_exact']) and b==Fraction(row['false_exclusion_exact']) and a+b==Fraction(row['semantic_loss_exact']),'Semantic loss decomposition differs.')
+        require(row['semantic_loss_decimal6']==fixed6(a+b),'Semantic display rounding differs.')
+    selected_rows=csv_rows('Figure5_selected_sets.csv')
+    require(len(selected_rows)==12 and len({(r['rule'],r['definition']) for r in selected_rows})==12,'Expected twelve rule/definition pairs.')
+    for row in selected_rows:
+        selected=selections[row['rule'],row['definition']]; reference=selections[row['rule'],'Q']
+        split=lambda name:set(filter(None,row[name].split(';')))
+        require(split('selected_countries_alphabetical')==selected and split('also_selected_under_Q')==selected&reference and split('selected_outside_Q')==selected-reference and split('missed_Q_selected')==reference-selected,'Selected identities or reference membership differs.')
+        require(row['selected_countries_alphabetical']==';'.join(sorted(selected)),'Country labels are not in the retained alphabetical order.')
+        loss=len(selected^reference)
+        require(int(row['false_selection_count'])==len(selected-reference) and int(row['missed_reference_count'])==len(reference-selected),'False selection or missed reference count differs.')
+        require(int(row['loss_count'])==loss and int(row['denominator'])==27 and row['loss_fraction_over_27']==f'{loss}/27' and Fraction(row['loss_exact_reduced'])==Fraction(loss,27) and row['loss_decimal6']==fixed6(Fraction(loss,27)),'Action loss scale or display differs.')
+    require(all(not selections['below_one_quarter',d] for d in POSITIVE),'Threshold null result changed.')
+    require(selections['lowest_3','D2']-selections['lowest_3','D3']=={'MT'} and selections['lowest_3','D3']-selections['lowest_3','D2']=={'CY'},'Malta–Cyprus substitution differs.')
+    require(selections['highest_3','D2']-selections['highest_3','D3']=={'HU'} and selections['highest_3','D3']-selections['highest_3','D2']=={'BG'},'Hungary–Bulgaria substitution differs.')
+    return {'retained_csv_hashes':len(expected),'event_fractions_reconciled':7,'source_linked_mark_values':traced,'country_rows':27,'exact_rate_checks':108,'semantic_comparisons':3,'selected_set_and_loss_checks':12,'strict_rank_boundaries':boundary_checks,'all_threshold_sets_empty':True,'identity_substitutions_preserved':True}
 
-def check_one(number):
- scene=json.loads((ROOT/'CONTROL'/f'Fig{number}_OBJECTS_AND_VALUES.json').read_text())
- path=ROOT/'ODG_NATIVE'/f'Fig{number}.odg'; n=Native(path)
- expected={o['id']:o for o in scene['objects']}
- assert set(n.by_id)==set(expected)
- style_refs=[o.get(q('draw:style-name')) for o in n.objects]
- assert len(set(style_refs))==len(style_refs),'Direct object styles must be independent.'
- counts=Counter(E.QName(o).localname for o in n.objects)
- assert set(counts)<= {'rect','line','ellipse','circle','polygon','frame'}
- assert not n.content.xpath('//draw:image|//draw:object|//draw:object-ole',namespaces=NS)
- external=[]
- for member in ['content.xml','styles.xml','meta.xml','settings.xml']:
-  if member not in n.members: continue
-  root=E.fromstring(n.members[member])
-  for href in root.xpath('//@xlink:href',namespaces=NS):
-   if re.match(r'(?i)(https?://|file:|ftp:|/|[a-z]:[\\/])',href): external.append(href)
- assert not external,external
- geometry_errors=[]; font_sizes=[]
- for oid,o in expected.items():
-  actual=n.by_id[oid]; geom=n.geometry(actual)
-  if o['type']=='text':
-   assert n.text(actual)==o['text'],(oid,n.text(actual),o['text'])
-   tp=n.effective(actual)['text_properties']
-   fontsize=length(tp[q('fo:font-size')])*72/25.4
-   assert abs(fontsize-o['font_size_pt'])<.011,(oid,fontsize)
-   assert abs(fontsize-round(fontsize,2))<.0001
-   font_sizes.append(fontsize)
-  if o['type']=='line':
-   for k in ('x1','y1','x2','y2'): geometry_errors.append(abs(geom[k]-o[k]))
-  elif o['type']!='polygon':
-   for k in ('x','y','width','height'): geometry_errors.append(abs(geom[k]-o[k]))
-  else:
-   xs,ys=zip(*o['points'])
-   for k,v in {'x':min(xs),'y':min(ys),'width':max(xs)-min(xs),'height':max(ys)-min(ys)}.items():
-    geometry_errors.append(abs(geom[k]-v))
- assert max(geometry_errors,default=0)<=.011,max(geometry_errors)
- value_checks=[]
- for row in scene['value_trace']:
-  source=resolve_source(row)
-  assert Fraction(source)==Fraction(row['source_exact'])
-  obj=expected[row['object_id']]; geom=n.geometry(n.by_id[row['object_id']])
-  transform=row['geometry_transform']; prop=transform['property']; residual=None
-  if prop in ('width','height'):
-   wanted=float(Fraction(source))*transform['axis_span_mm']/float(transform['axis_maximum'])
-   residual=abs(geom[prop]-wanted); assert residual<=.011
-  elif prop=='centre_x':
-   wanted=transform['axis_origin_mm']+float(Fraction(source))*transform['axis_span_mm']/float(transform['axis_maximum'])
-   residual=abs(geom['x']+geom['width']/2-wanted); assert residual<=.016
-  elif prop=='text':
-   assert row['display']==n.text(n.by_id[row['object_id']])
-  value_checks.append({'object_id':row['object_id'],'source_exact_equal':True,'geometry_residual_mm':residual})
- sv=E.parse(str(ROOT/'SVG_EDITABLE'/f'Fig{number}.svg'))
- svg_text=sv.xpath('//*[local-name()="text"]')
- assert len(svg_text)==counts.get('frame',0)
- assert not sv.xpath('//*[local-name()="image"]')
- assert [e.text for e in svg_text]==[o['text'] for o in scene['objects'] if o['type']=='text']
- pdf=ROOT/'PDF_VECTOR'/f'Fig{number}.pdf'
- with fitz.open(pdf) as d:
-  assert len(d)==1 and not d[0].get_images()
-  font_info=[]
-  for entry in d[0].get_fonts(full=True):
-   xref=entry[0]; name,extension,ftype,content=d.extract_font(xref)
-   assert len(content)>0,(number,entry)
-   font_info.append({'name':name,'type':ftype,'embedded':True})
-  assert font_info
-  pdfsize=[d[0].rect.width*25.4/72,d[0].rect.height*25.4/72]
-  assert abs(pdfsize[0]-scene['width_mm'])<.1 and abs(pdfsize[1]-scene['height_mm'])<.1
- return {'figure':number,'status':'PASS','odg_sha256':sha(path),'pdf_sha256':sha(pdf),'svg_sha256':sha(ROOT/'SVG_EDITABLE'/f'Fig{number}.svg'),
-         'native_objects':len(n.objects),'native_primitive_counts':dict(counts),'native_editable_bar_groups':len(n.content.xpath('//draw:g',namespaces=NS)),'independent_direct_graphic_styles':len(set(style_refs)),
-         'native_text_frames':counts.get('frame',0),'draw_images':0,'external_asset_links':0,
-         'minimum_font_pt':min(font_sizes),'maximum_font_pt':max(font_sizes),'maximum_object_geometry_residual_mm':max(geometry_errors,default=0),
-         'value_checks':value_checks,'svg_editable_text_elements':len(svg_text),'pdf_font_records':font_info,'pdf_embedded_images':0,'pdf_dimensions_mm':pdfsize},n,scene
 
-def graphic_props(style):
- p=style.find(q('style:graphic-properties'))
- if p is None: p=E.SubElement(style,q('style:graphic-properties'))
- return p
+def verify_exports(base,dpi):
+    from PIL import Image
+    import fitz
+    results={}
+    for number in range(1,6):
+        svg=ET.parse(base/'svg'/f'Figure{number}.svg').getroot()
+        require(not svg.findall(f'.//{{{SVG}}}image'),'Embedded raster image in editable SVG.')
+        svg_text=[''.join(e.itertext()) for e in svg.iter(f'{{{SVG}}}text')]
+        scene=json.loads((ROOT/'reference_scenes'/f'Figure{number}.json').read_text())
+        if number<5:
+            expected_text=[o['text'] for o in scene['objects'] if o['type']=='text']
+            width_mm,height_mm=scene['width_mm'],scene['height_mm']
+        else:
+            expected_text=[o['value'] for o in scene['objects'] if o['kind']=='text']
+            width_mm,height_mm=scene['width_inches']*25.4,scene['height_inches']*25.4
+        require(Counter(svg_text)==Counter(expected_text),f'Figure {number} SVG text differs from retained scene.')
+        with ZipFile(base/'native'/f'Figure{number}.odg') as archive:
+            require(archive.read('mimetype')==b'application/vnd.oasis.opendocument.graphics','Native source has the wrong document type.')
+            xml=ET.fromstring(archive.read('content.xml'))
+            counts=Counter(e.tag.split('}')[-1] for e in xml.iter())
+            require(not xml.findall(f'.//{{{ODF_DRAW}}}image') and not xml.findall(f'.//{{{ODF_DRAW}}}object') and not xml.findall(f'.//{{{ODF_DRAW}}}object-ole'),'Native drawing contains raster or embedded object content.')
+            text=[''.join(e.itertext()).strip() for frame in xml.iter(f'{{{ODF_DRAW}}}frame')
+                  for e in frame.iter(f'{{{ODF_TEXT}}}p')]
+            require(Counter(text)==Counter(expected_text),f'Figure {number} native drawing text differs.')
+            require(counts['frame']==len(expected_text),'Native text boxes must remain separately editable.')
+        with Image.open(base/f'png_{dpi}dpi'/f'Figure{number}.png') as image:
+            require(all(abs(value-dpi)<.02 for value in image.info.get('dpi',())) and len(image.info.get('dpi',()))==2,'PNG resolution metadata missing or different.')
+            # PDF page geometry may be rounded to hundredths of a point by native exporters.
+            require(abs(image.width-width_mm/25.4*dpi)<2 and abs(image.height-height_mm/25.4*dpi)<2,'PNG pixel dimensions do not match page dimensions and stated dpi.')
+            pixels=[image.width,image.height]
+            info_keys=list(image.info)
+        record={'svg_text_nodes':len(svg_text),'native_text_boxes':counts['frame'],'native_rectangles':counts['rect'],'native_lines':counts['line'],'native_groups':counts['g'],'native_raster_objects':0,'png_pixels':pixels,'png_dpi':dpi,'png_metadata_keys':info_keys,'page_mm':[width_mm,height_mm]}
+        pdf_path=base/'pdf'/f'Figure{number}.pdf'
+        if pdf_path.exists():
+            document=fitz.open(pdf_path)
+            require(len(document)==1 and not document[0].get_images(),'PDF is not a single vector page.')
+            require(abs(document[0].rect.width/72*25.4-width_mm)<.03 and abs(document[0].rect.height/72*25.4-height_mm)<.03,'PDF page dimensions differ.')
+            fonts=document[0].get_fonts(full=True)
+            require(bool(fonts),'PDF has no text fonts.')
+            embedded=[]
+            for font in fonts:
+                content=document.extract_font(font[0])[3]
+                require(bool(content),'A PDF font is not embedded.')
+                embedded.append(font[3])
+            record.update({'pdf_vector_pages':1,'pdf_raster_images':0,'pdf_embedded_fonts':embedded})
+            document.close()
+        results[f'Figure{number}']=record
+    return results
 
-def probe(number,baseline,scene):
- before_sha=sha(baseline.path); expected=[]
- initial=baseline.fingerprints(); now=dict(initial)
- byscene={o['id']:o for o in scene['objects']}
- for i,(oid,obj) in enumerate(baseline.by_id.items()):
-  spec=byscene[oid]; geom=baseline.geometry(obj)
-  style_name=obj.get(q('draw:style-name')); st=baseline.stylemap[style_name]
-  gp=graphic_props(st)
-  # Every object has its own direct graphic style. New unique direct text
-  # styles avoid changing any other label even if text formatting was deduplicated.
-  colour=f'#{(0x304050 + i*313) % 0xffffff:06x}'
-  for k in ('x','x1','x2'):
-   if k in geom: obj.set(q('svg:'+k),f'{geom[k]+.2:.6f}mm')
-  modified_geom={k:v+(.2 if k in ('x','x1','x2') else 0) for k,v in geom.items()}
-  if 'width' in geom:
-   obj.set(q('svg:width'),f'{geom["width"]+.2:.6f}mm'); modified_geom['width']+=.2
-  record={'object_id':oid,'geometry':modified_geom,'colour':colour,'text':None,'font_size_pt':None}
-  if spec['type']=='text':
-   text=f'E{i:04d}'
-   para=obj.xpath('.//text:p',namespaces=NS)[0]
-   for child in list(para): para.remove(child)
-   para.text=text
-   pname=f'R15_probe_P_{i}'
-   ps=E.SubElement(baseline.content.find(q('office:automatic-styles')),q('style:style'),
-                   {q('style:name'):pname,q('style:family'):'paragraph'})
-   E.SubElement(ps,q('style:paragraph-properties'),{q('fo:text-align'):'start'})
-   E.SubElement(ps,q('style:text-properties'),{q('fo:font-size'):f'{spec["font_size_pt"]+.2}pt',
-                 q('fo:font-family'):'Liberation Sans',q('style:font-name'):'Liberation Sans',q('fo:color'):colour})
-   para.set(q('text:style-name'),pname)
-   baseline.refresh_styles()
-   record['text']=text; record['font_size_pt']=spec['font_size_pt']+.2
-  else:
-   gp.set(q('svg:stroke-color'),colour)
-   if spec['type'] in ('rect','ellipse','polygon') and spec.get('fill','none')!='none':
-    gp.set(q('draw:fill'),'solid'); gp.set(q('draw:fill-color'),colour)
-   for descendant in list(gp):
-    if E.QName(descendant).localname in ('fill-complex-color','stroke-complex-color'): gp.remove(descendant)
-  after=baseline.fingerprints()
-  changed=[k for k in now if after[k]!=now[k]]
-  assert changed==[oid],(oid,'Edit propagated to unexpected objects',changed)
-  record['isolation_verified_before_save']=True
-  expected.append(record); now=after
- parent=ROOT/'EDIT_PROBES'; inputdir=parent/'input'; rt=parent/'roundtrip'; render=parent/'rendered'
- for p in (inputdir,rt,render): p.mkdir(parents=True,exist_ok=True)
- source=inputdir/f'Fig{number}_EDIT_PROBE.odg'; baseline.write(source)
- profile=(ROOT/'_runtime'/f'lo_edit_probe_{number}').resolve()
- lo=shutil.which('soffice'); commands=[]
- for fmt,outdir,src in [('odg:draw8',rt,source),('pdf:draw_pdf_Export',render,rt/source.name)]:
-  cmd=[lo,'-env:UserInstallation='+profile.as_uri(),'--headless','--convert-to',fmt,'--outdir',str(outdir),str(src)]
-  r=subprocess.run(cmd,capture_output=True,text=True,timeout=55)
-  assert r.returncode==0,(r.stdout,r.stderr)
-  commands.append({'command':cmd,'returncode':r.returncode,'stdout':r.stdout.strip(),'stderr':r.stderr.strip()})
- after=Native(rt/source.name)
- assert set(after.by_id)==set(baseline.by_id)
- residuals=[]
- for item in expected:
-  obj=after.by_id[item['object_id']]; actual=after.geometry(obj)
-  for k,want in item['geometry'].items():
-   residual=abs(actual[k]-want); residuals.append(residual); assert residual<=.011,(item['object_id'],k,residual)
-  effective=after.effective(obj)
-  if item['text'] is not None:
-   assert after.text(obj)==item['text'],item['object_id']
-   tp=effective['text_properties']
-   assert tp[q('fo:color')].lower()==item['colour'].lower()
-   assert abs(length(tp[q('fo:font-size')])*72/25.4-item['font_size_pt'])<.011
-  else:
-   gp=effective['graphic']
-   assert gp[q('svg:stroke-color')].lower()==item['colour'].lower(),(item['object_id'],gp)
-   original=byscene[item['object_id']]
-   if original['type'] in ('rect','ellipse','polygon') and original.get('fill','none')!='none':
-    assert gp[q('draw:fill-color')].lower()==item['colour'].lower(),(item['object_id'],'fill')
-  item['retained_after_native_reopen_save']=True
- assert sha(baseline.path)==before_sha,'A production file was unexpectedly changed.'
- with fitz.open(render/source.with_suffix('.pdf').name) as d:
-  assert len(d)==1 and not d[0].get_images()
-  pix=d[0].get_pixmap(matrix=fitz.Matrix(2,2),alpha=False)
-  pix.save(render/f'Fig{number}_EDIT_PROBE.png')
-  changed_hash=hashlib.sha256(pix.samples).hexdigest()
- with fitz.open(ROOT/'PDF_VECTOR'/f'Fig{number}.pdf') as d:
-  original_hash=hashlib.sha256(d[0].get_pixmap(matrix=fitz.Matrix(2,2),alpha=False).samples).hexdigest()
- assert changed_hash!=original_hash
- return {'figure':number,'status':'PASS','objects_individually_isolated_and_edited':len(expected),
-         'all_edits_retained_after_actual_libreoffice_reopen_save':True,'original_production_odg_unchanged':True,
-         'edit_probe_odg_sha256':sha(rt/source.name),'maximum_probe_geometry_residual_mm':max(residuals,default=0),
-         'changed_render_confirmed':True,'edits':expected,'commands':commands}
 
 def main():
- p=argparse.ArgumentParser(description=__doc__); p.add_argument('--edit-probes',action='store_true',help='Perform native edit/save/export checks on disposable copies');args=p.parse_args()
- results=[]; probes=[]
- for number in range(1,6):
-  result,native,scene=check_one(number);results.append(result)
-  if args.edit_probes: probes.append(probe(number,native,scene))
-  print(f'Fig{number}: structural/value checks PASS'+('; native edit replay PASS' if args.edit_probes else ''),flush=True)
- out={'status':'PASS','scope':('Native Linux LibreOffice edit/reopen/save probes and structural/value checks.' if args.edit_probes else 'Structural and source-value checks of existing ODG, SVG and PDF files; no native edit/reopen/save probe executed.'),
-      'figures':results,'edit_probe_summaries':[{k:v for k,v in p.items() if k not in ('edits','commands')} for p in probes],
-      'limitations':['No native Windows or macOS execution','No claim that a submission portal accepts ODG','Editable SVG and ODG sources require the named font or an appropriate substitute; PDF and EPS are the font-embedded submission exports','Native Draw geometry has finite coordinate precision; recorded residuals are in millimetres, not changes to source values',('Programmatic object edits and native application roundtrips were tested; interactive GUI gestures are not certified' if args.edit_probes else 'No native application or GUI acceptance test was run by this invocation')]}
- write_json(ROOT/'CONTROL'/'NATIVE_STRUCTURE_AND_VALUES.json',out)
- if probes:write_json(ROOT/'CONTROL'/'NATIVE_EDIT_PROBE_DETAILS.json',{'status':'PASS','probes':probes})
- print(json.dumps({'status':'PASS','figures':len(results),'native_objects':sum(r['native_objects'] for r in results),'text_frames':sum(r['native_text_frames'] for r in results),'value_checks':sum(len(r['value_checks']) for r in results),'edit_probes':len(probes)},indent=2))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--exports',type=Path,default=ROOT)
+    parser.add_argument('--dpi',type=int,default=1200)
+    args=parser.parse_args()
+    report={'all_checks_passed':True,'data':verify_data(),'figures':verify_exports(args.exports,args.dpi),
+            'scope':'Retained numeric data, source-linked scene geometry and native/vector/raster export structure; no new scientific observations or simulation run.'}
+    print(json.dumps(report,ensure_ascii=False,indent=2))
 
-if __name__=='__main__':main()
+
+if __name__=='__main__':
+    main()

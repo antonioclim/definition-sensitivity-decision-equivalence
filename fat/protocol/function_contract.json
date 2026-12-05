@@ -1,0 +1,22 @@
+{
+  "scope": "AST identities of all unchanged producer helper/mathematical functions, anchored to the retained original producer. The CLI/main function is a declared packaging projection.",
+  "original_producer_sha256": "e5d849d4dbd9132322368e92216134edfe49bd896f33a60300ce03eed892de17",
+  "functions": {
+    "need": "15babb8cc66ea4a91ebee2ae9639da9b1d508fde518a93b2414c1bd31472fda7",
+    "digest": "87ad3e655e38b4e46757dff11562824e7ab0e926b5de686ba1c57f0540108346",
+    "serial": "e46703a18dee1a7503d84e7c7f580da718b15ad71794fc490ddd6c4188d9a47c",
+    "save": "251b3aa2d71264a4601ce710de6b2141c2506c2b456243af5e0d1809bd6dd366",
+    "missing": "3e91a833f3ccaad3873310f8906e7536a34c1ddd938dff42083b175b1822f8db",
+    "binary": "de5451617c3bd76b744effd96866fe3f6f6b3c8f71b1b1fd076eac15de615785",
+    "classify": "03ff9d55262a5348588dbac57d6482910eb35145a94cba29b947d89a8f76a2c9",
+    "legacy_weight": "b9e11f04bcf0ee8096a8488a32c52c1d4fdf03046c73a0def3af3d10a3a6482b",
+    "empty_group": "f88ffc5439711858d921e0056c7101feac4ab16a58b4418b7035c17549637e4b",
+    "reconstruct": "61828ce6c38ed1f72e038943768d9e216916424f3e6603f0ef6e1bf4ff643a8f",
+    "is_small": "688a5610c53873a844088dd3cf77ed0db02bf538e11f8c3edcdda8b6d4116c7e",
+    "exact_summary": "c2b691ea916a0067103c26193ee18076f2d27e20cb2bd400802e6771d634c6a5",
+    "reconcile_rates": "0dfe28b3c56e8c68a6b66f1e0d87ac3b85d287f25f0385788fa45d994d3c0f20",
+    "eligible_universe": "242ee5a48144c742393ae917455248b936aedf5203c5dab4ace1a26e112b6b78",
+    "normalised": "c3b04019e9ec27952954c947affbb3c8495358d8ffd47df572c7a11801f5c3e8",
+    "supplements": "d7d95eaceb087ea062ad38b6a51f1bbf90fccaea2045c3d8304dcdfc53fa3548"
+  }
+}

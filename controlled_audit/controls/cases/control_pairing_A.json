@@ -1,0 +1,78 @@
+{
+  "schema_version": "TASM-CA-1",
+  "scenario_id": "control_pairing_A",
+  "states": [
+    "a",
+    "b",
+    "c"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "denominator": 10,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 2,
+            "b": 4,
+            "c": 4
+          }
+        },
+        {
+          "id": "o1",
+          "counts": {
+            "a": 6,
+            "b": 4,
+            "c": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "denominator": 10,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 3,
+            "b": 4,
+            "c": 3
+          }
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "D1": [
+      "a"
+    ],
+    "D2": [
+      "a",
+      "b"
+    ]
+  },
+  "priority": [
+    "U1",
+    "U2"
+  ],
+  "constraints": [],
+  "queries": [
+    {
+      "id": "broad_vs_narrow",
+      "candidate": "D2",
+      "reference": "D1",
+      "rule": {
+        "kind": "highest_k",
+        "k": 1
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    }
+  ],
+  "provenance": {
+    "evidence_class": "synthetic_correctness_control",
+    "not_OA_stress": true
+  }
+}

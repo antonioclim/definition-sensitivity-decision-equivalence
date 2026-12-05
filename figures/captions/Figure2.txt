@@ -1,0 +1,1 @@
+Fig. 2 Diagnostic non-substitution in the deterministic register. Material level change, semantic mismatch and strict reversal each use 1,728 cases; the four joint diagnostics use 8,640 threshold-expanded cases. The overlapping fractions describe the registered design and are not empirical prevalence estimates. Source: author's calculations

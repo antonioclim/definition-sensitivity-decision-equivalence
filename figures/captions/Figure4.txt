@@ -1,0 +1,1 @@
+Fig. 4 Mean shares of strictly orderable pairs under no unresolved states, approximately 5% independently unresolved records and state-dependent unresolvedness. A pair contributes only when one lower bound exceeds the other upper bound; exact point ties are excluded. These are deterministic assignment bounds conditional on the registered state space. Source: author's calculations

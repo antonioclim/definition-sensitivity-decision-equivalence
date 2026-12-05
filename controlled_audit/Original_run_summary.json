@@ -1,0 +1,53 @@
+{
+  "record_type": "Scientific summary of the original retained controlled-audit execution; not a new execution or byte-identical copy of the complete original logs.",
+  "original_protocol_sha256": "86afbd2ade500b63e6f6cde3ed660c49a0955b9beb0291d3422a78a0f5612f7f",
+  "principal": {
+    "started_at_utc": "2026-12-04T08:36:37.049698+00:00",
+    "ended_at_utc": "2026-12-04T08:38:01.212942+00:00",
+    "elapsed_seconds": 84.03907889500033,
+    "status": "COMPLETE_ALL_CASES",
+    "scenario_count": 841,
+    "feasible_assignments_completed": 31411,
+    "query_cases_completed": 7569,
+    "source_sha256": {
+      "exact_auditor.py": "747ff66d2c87ba27bd53f04deab3be2962553ed9f73b665f08cae7045b054f80",
+      "run_batch_audit.py": "a68b7fa13f8718a0ad7b0c5e8d1ccaa75307c29fdd097099ec230fa0d875922a"
+    }
+  },
+  "reference": {
+    "started_utc": "2026-12-04T08:35:54.486767+00:00",
+    "finished_utc": "2026-12-04T08:36:25.321250+00:00",
+    "elapsed_seconds": 30.829484215999855,
+    "status": "PASS",
+    "planned_cases": 841,
+    "reference_source_sha256": "976113ffeddad5b318394353b03774671f348864ffcc7cb0a923d345a748918f",
+    "runner_source_sha256": "3ff3fbeb6ff7691bc357608e164f8e9b16d8858b2620f2d742ea645ccfc67a03"
+  },
+  "common_checks": {
+    "scalar_or_collection_comparisons": 113761,
+    "common_loss_witnesses": 7734,
+    "possible_membership_witnesses": 20579,
+    "selected_set_sources": 15589
+  },
+  "ablation_checks": {
+    "vector_product_loss_witnesses": 7735,
+    "rectangle_loss_witnesses": 7889,
+    "full_ablation_spectra_compared": 15138,
+    "source_assignment_checks": 15470
+  },
+  "results": {
+    "scenarios": 841,
+    "worlds": 31411,
+    "queries": 7569,
+    "strict_vector_gap_queries": 1,
+    "strict_additional_rectangle_gap_queries": 83,
+    "same_all_three_spectra_queries": 7485,
+    "zero_loss_only_queries": 2523,
+    "nonzero_constant_loss_queries": 4881,
+    "variable_common_loss_queries": 165,
+    "variable_selected_pair_queries": 339,
+    "scenarios_with_vector_gap": 1,
+    "scenarios_with_additional_rectangle_gap": 27
+  },
+  "runtime_interpretation": "Different work scopes; no efficiency comparison. Later projection replay timings are in Verification_summary.json."
+}

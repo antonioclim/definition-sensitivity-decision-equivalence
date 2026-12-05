@@ -1,0 +1,12 @@
+{
+  "data/Figure5_country_counts.csv": "ae26b523f717fb86ca7e89631bb107c915a68bc1903f0cb2fb0f294a3e576156",
+  "data/Figure5_rates.csv": "f5c35868661d88cc3592003885bb538c4358c75dfee5ae666cdcb73ecdc4722a",
+  "data/Figure5_selected_sets.csv": "d75062020d06f9c7486f7cb0d90effc9a36342c1b4b47565b8b40f485e69bb1f",
+  "data/Figure5_semantic_loss.csv": "9c17fc9e5d1212bf477a247747d4b52e83bbb5501720ef66075396d648eee7dc",
+  "data/Figure_1_architecture_register.csv": "698662f049deff77030652eec5579726518ee349251ec6ec229bfd42554d2bf5",
+  "data/Figure_2_ablation_event_frequencies.csv": "4790a4afced7cd57c4eb6c40121ed8291cc92ed203046182bc72ccfcf2ad7327",
+  "data/Figure_3_panel_A_reference_rates_mae.csv": "f7262ad9141f0f7503b837efe4a9ef1714431da98cbb6aab2da6257d3eec18ac",
+  "data/Figure_3_panel_B_reference_ordering.csv": "fc74a987911aa021ea2bc3436b3b19af877d53708e338acf0d4f05b53066116a",
+  "data/Figure_3_panel_C_unmatched_objective.csv": "ce883a4bf65b04a6cf1702d250bba12101ba36e0eeb8ba1b7736231aca9679ea",
+  "data/Figure_4_unresolved_determinacy.csv": "185c5ad05307ccfdfae01ba955b26f9d4bc3043a876ef3687919ed5576e049bd"
+}

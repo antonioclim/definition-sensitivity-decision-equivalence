@@ -1,0 +1,48 @@
+{
+  "protocol_sha256": "1aad8c774de8ebd80683d16802e81bfc61f14e2db0da4e44aa7389a9f8060ad1",
+  "scenarios": [
+    {
+      "scenario_id": "control_pairing_A",
+      "path": "cases/control_pairing_A.json",
+      "sha256": "5a8a7b0ef7150f50d04457b941fcef1d0ba016123fc247d3097b45537e02afde",
+      "family": "synthetic_correctness_control"
+    },
+    {
+      "scenario_id": "control_pairing_B",
+      "path": "cases/control_pairing_B.json",
+      "sha256": "2ba72bc84a552b99070772b67fea223ef63401ceadb478bdb4f1c6dcbc726cfe",
+      "family": "synthetic_correctness_control"
+    },
+    {
+      "scenario_id": "control_common_tie__U1_U2",
+      "path": "cases/control_common_tie__U1_U2.json",
+      "sha256": "63543afa1ddbc2894fb2c2e6222e34a33f0bed9a2505fad419ef77cf2886da83",
+      "family": "synthetic_correctness_control"
+    },
+    {
+      "scenario_id": "control_common_tie__U2_U1",
+      "path": "cases/control_common_tie__U2_U1.json",
+      "sha256": "3c4997d8ad1f2a1894546d0e3ad66c9705259444278a7714473908440fd12662",
+      "family": "synthetic_correctness_control"
+    },
+    {
+      "scenario_id": "control_cross_unit_dependence",
+      "path": "cases/control_cross_unit_dependence.json",
+      "sha256": "1d27092cf18d96c0b79388583e5c99085185c7e69b22ed7935a035715cf54367",
+      "family": "synthetic_correctness_control"
+    },
+    {
+      "scenario_id": "control_threshold_quota_costs",
+      "path": "cases/control_threshold_quota_costs.json",
+      "sha256": "41073af9164dd83aab735660b369df5ced40fac56e2a5637d77b59316a666c20",
+      "family": "synthetic_correctness_control"
+    },
+    {
+      "scenario_id": "control_exact_near_tie",
+      "path": "cases/control_exact_near_tie.json",
+      "sha256": "a67d4e17db35447544194467c79e32707856265634ca7b5ca15fade3cf057b7e",
+      "family": "synthetic_correctness_control"
+    }
+  ],
+  "scenario_count": 7
+}

@@ -1,0 +1,106 @@
+{
+  "started_utc": "2026-12-04T12:35:56.203172+00:00",
+  "input_index_sha256": "dbb1feb07a1f9309ef717f56f50fb17f525069b57a4e10cd4a50acaa7cfde719",
+  "validator_source_sha256": "be427a8b0c75d98e5f8cbdeb96328ce517c9a442219fd34a282eb0ed2b762f59",
+  "oracle_source_sha256": "5cd792d558f6db6d5282155993bcf00d5eb7cd640a3fbfb9aa26e7c3639a2def",
+  "independence": "Only original scenario JSON and two sets of result JSON are read; no production implementation is imported or inspected.",
+  "scope": "Every planned common-domain result, all common loss witnesses, possible FP/FN witnesses and selected-set source assignments.",
+  "ablation_scope": "Ablation witnesses and full ablation spectra require a separate check; they are not covered by this common-domain report.",
+  "planned_cases": 7,
+  "cases": [
+    {
+      "scenario_id": "control_pairing_A",
+      "sequence": 0,
+      "status": "PASS",
+      "scalar_or_collection_comparisons": 26,
+      "common_loss_witnesses": 1,
+      "possible_membership_witnesses": 0,
+      "selected_set_sources": 4,
+      "input_sha256": "5a8a7b0ef7150f50d04457b941fcef1d0ba016123fc247d3097b45537e02afde",
+      "production_sha256": "1426826b4705e0561026dab284cd29df606ec49e77943bebbeeaf9fcef9d5de7",
+      "independent_sha256": "ee6cad0cf559aba8bece02696e8ede0d3f7229598e519ddd14b3a7df1bc8f825"
+    },
+    {
+      "scenario_id": "control_pairing_B",
+      "sequence": 1,
+      "status": "PASS",
+      "scalar_or_collection_comparisons": 26,
+      "common_loss_witnesses": 1,
+      "possible_membership_witnesses": 4,
+      "selected_set_sources": 4,
+      "input_sha256": "2ba72bc84a552b99070772b67fea223ef63401ceadb478bdb4f1c6dcbc726cfe",
+      "production_sha256": "676fc4284535916c3e723ce7f45e41fe327919116cfaab113e6efc9aefd56bd9",
+      "independent_sha256": "98ac4abfe170d7d4820f4831c8c7af4925669795249dfef810a6cf2417a8d186"
+    },
+    {
+      "scenario_id": "control_common_tie__U1_U2",
+      "sequence": 2,
+      "status": "PASS",
+      "scalar_or_collection_comparisons": 22,
+      "common_loss_witnesses": 1,
+      "possible_membership_witnesses": 0,
+      "selected_set_sources": 2,
+      "input_sha256": "63543afa1ddbc2894fb2c2e6222e34a33f0bed9a2505fad419ef77cf2886da83",
+      "production_sha256": "3b08c886dca276ea41ee3b2b4e29739927d8b66cb0f0251c325acdde362795db",
+      "independent_sha256": "164a937e26c8badd3f20a5b518f1c5eec8eaa4d2936abd70dfb7025aa7640dd7"
+    },
+    {
+      "scenario_id": "control_common_tie__U2_U1",
+      "sequence": 3,
+      "status": "PASS",
+      "scalar_or_collection_comparisons": 22,
+      "common_loss_witnesses": 1,
+      "possible_membership_witnesses": 0,
+      "selected_set_sources": 2,
+      "input_sha256": "3c4997d8ad1f2a1894546d0e3ad66c9705259444278a7714473908440fd12662",
+      "production_sha256": "e9085d787a0e1555e8b1b7178a59be4da74324f42a35a77f8455d8a5d465af84",
+      "independent_sha256": "c1af25f69461dad6db43c8174d8c43626a0332ed18813ee316698ec7f66f071b"
+    },
+    {
+      "scenario_id": "control_cross_unit_dependence",
+      "sequence": 4,
+      "status": "PASS",
+      "scalar_or_collection_comparisons": 22,
+      "common_loss_witnesses": 1,
+      "possible_membership_witnesses": 0,
+      "selected_set_sources": 2,
+      "input_sha256": "1d27092cf18d96c0b79388583e5c99085185c7e69b22ed7935a035715cf54367",
+      "production_sha256": "f6db8a00e9f2a6436f4b647a0f1f0925ff4b358335a17733b0deafc7da187ef7",
+      "independent_sha256": "3a434391fd39ae0af98415161a8ec066bf90166c82697800f8ceebdfa0a535de"
+    },
+    {
+      "scenario_id": "control_threshold_quota_costs",
+      "sequence": 5,
+      "status": "PASS",
+      "scalar_or_collection_comparisons": 50,
+      "common_loss_witnesses": 3,
+      "possible_membership_witnesses": 2,
+      "selected_set_sources": 6,
+      "input_sha256": "41073af9164dd83aab735660b369df5ced40fac56e2a5637d77b59316a666c20",
+      "production_sha256": "54e6de51984d25242eedd1dca145e993d01fcfeb4ceba0aea72bf1b47b1a92d5",
+      "independent_sha256": "3a80c272d2f52cd324d7884a507a2a7403168f28f1a36601cafb4213b69d517d"
+    },
+    {
+      "scenario_id": "control_exact_near_tie",
+      "sequence": 6,
+      "status": "PASS",
+      "scalar_or_collection_comparisons": 22,
+      "common_loss_witnesses": 1,
+      "possible_membership_witnesses": 2,
+      "selected_set_sources": 2,
+      "input_sha256": "a67d4e17db35447544194467c79e32707856265634ca7b5ca15fade3cf057b7e",
+      "production_sha256": "1e18f2c34675d9c654f0f1536ac63c6dfad8429867ad177778a4e711a833c5ce",
+      "independent_sha256": "06a58431749816c314283ed99fb27599b67e372652590ce4730ee5d093acf4d3"
+    }
+  ],
+  "totals": {
+    "scalar_or_collection_comparisons": 190,
+    "common_loss_witnesses": 9,
+    "possible_membership_witnesses": 8,
+    "selected_set_sources": 22
+  },
+  "elapsed_seconds": 0.0033979350000663544,
+  "passed_cases": 7,
+  "failed_cases": 0,
+  "status": "PASS"
+}

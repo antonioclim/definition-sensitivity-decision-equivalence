@@ -1,0 +1,106 @@
+{
+  "schema_version": "TASM-CA-1",
+  "scenario_id": "control_threshold_quota_costs",
+  "states": [
+    "a",
+    "b",
+    "c"
+  ],
+  "units": [
+    {
+      "id": "U1",
+      "denominator": 10,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 6,
+            "b": 1,
+            "c": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "U2",
+      "denominator": 10,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 1,
+            "b": 6,
+            "c": 3
+          }
+        }
+      ]
+    },
+    {
+      "id": "U3",
+      "denominator": 10,
+      "options": [
+        {
+          "id": "o0",
+          "counts": {
+            "a": 5,
+            "b": 5,
+            "c": 0
+          }
+        }
+      ]
+    }
+  ],
+  "definitions": {
+    "D": [
+      "a"
+    ],
+    "Q": [
+      "b"
+    ]
+  },
+  "priority": [
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "constraints": [],
+  "queries": [
+    {
+      "id": "strict_threshold_rational_cost",
+      "candidate": "D",
+      "reference": "Q",
+      "rule": {
+        "kind": "below",
+        "threshold": "1/2"
+      },
+      "cost_fp": "2/3",
+      "cost_fn": "5/7"
+    },
+    {
+      "id": "zero_quota",
+      "candidate": "D",
+      "reference": "Q",
+      "rule": {
+        "kind": "highest_k",
+        "k": 0
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    },
+    {
+      "id": "all_quota",
+      "candidate": "D",
+      "reference": "Q",
+      "rule": {
+        "kind": "lowest_k",
+        "k": 3
+      },
+      "cost_fp": "1",
+      "cost_fn": "1"
+    }
+  ],
+  "provenance": {
+    "evidence_class": "synthetic_correctness_control",
+    "not_OA_stress": true
+  }
+}

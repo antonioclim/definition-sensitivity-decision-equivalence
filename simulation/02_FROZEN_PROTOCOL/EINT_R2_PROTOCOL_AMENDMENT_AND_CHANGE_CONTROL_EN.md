@@ -7,7 +7,7 @@ This document records a versioned amendment to the earlier association-centred O
 ## 2. Legacy protocol
 
 ```text
-phase: IM-R3/IM-R4
+scientific_role: retained_pre_simulation_design
 protocol SHA-256: 157bc88f41ff68261253fb19e79cc2c0aeebe63a4687d1f1073edd25ecc0b8f3
 states: active use; project stage; other
 groups: small; medium; large

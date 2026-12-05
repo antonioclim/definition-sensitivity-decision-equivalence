@@ -1,158 +1,108 @@
 #!/usr/bin/env python3
-"""Verify the distribution, replay captured OA data or prepare scientific records.
+"""Explicit local scientific workflows; no acquisition, upload or implicit full run."""
+from pathlib import Path
+import argparse, hashlib, json, shutil, subprocess, sys, time
+sys.dont_write_bytecode=True
+from verify_package import verify, verify_archive
+ROOT=Path(__file__).resolve().parent
 
-These entry points use local inputs only and never start the Monte Carlo run.
-Generated work must be placed in a new or empty directory outside the kit.
-"""
-from __future__ import annotations
-import argparse
-from datetime import datetime, timezone
-import hashlib
-import importlib.metadata
-import json
-import os
-from pathlib import Path, PurePosixPath
-import platform
-import shutil
-import stat
-import subprocess
-import sys
-import time
-import zipfile
-
-sys.dont_write_bytecode = True
-ROOT = Path(__file__).resolve().parent
-VERSION = '1.0.0'
-RECEIPT_NAME = 'ODSA_EXECUTION_RECEIPT.json'
-
-def sha(path):
-    digest=hashlib.sha256()
-    with Path(path).open('rb') as stream:
-        for block in iter(lambda:stream.read(1024*1024),b''):digest.update(block)
-    return digest.hexdigest()
-
-def dump(path,value):
-    path.write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-
-def safe_relative(raw):
-    rel=PurePosixPath(raw)
-    if not raw or rel.is_absolute() or '..' in rel.parts or '\\' in raw or ':' in raw or rel.as_posix()!=raw:
-        raise ValueError('Unsafe or non-canonical relative path: '+raw)
-    return rel
-
-def payload_files(root):
-    result=set()
-    for directory,dirs,files in os.walk(root,followlinks=False):
-        dirs[:]=[name for name in dirs if name!='.git']
-        for name in dirs+files:
-            if (Path(directory)/name).is_symlink():raise ValueError('Symlink in distributed payload')
-        for name in files:result.add((Path(directory)/name).relative_to(root).as_posix())
-    return result
-
-def verify_manifest(root):
-    path=root/'MANIFEST_SHA256.json'
-    manifest=json.loads(path.read_bytes());expected=set()
-    for row in manifest['files']:
-        rel=safe_relative(row['path'])
-        if row['path'] in expected or row['path']=='MANIFEST_SHA256.json':raise ValueError('Duplicate or self-referential manifest entry')
-        expected.add(row['path']);p=root.joinpath(*rel.parts)
-        if p.is_symlink() or not p.is_file() or p.stat().st_size!=row['bytes'] or sha(p)!=row['sha256']:
-            raise ValueError('Manifest mismatch: '+row['path'])
-    actual=payload_files(root)
-    if actual!=expected|{'MANIFEST_SHA256.json'}:
-        raise ValueError('Missing or unlisted payload: '+repr(sorted(actual^(expected|{'MANIFEST_SHA256.json'}))))
-    return {'payload_files':len(expected),'manifest_sha256':sha(path)}
-
-def verify_kit():
-    result=verify_manifest(ROOT)
-    roster=(ROOT/'FILE_ALLOWLIST.txt').read_text(encoding='utf-8').splitlines()
-    if len(roster)!=len(set(roster)) or set(roster)!=payload_files(ROOT):
-        raise ValueError('Release roster differs from the actual payload')
-    projection=verify_manifest(ROOT/'oa')
-    record=json.loads((ROOT/'evidence/SCIENTIFIC_ARCHIVE_IDENTITY_PC1.json').read_bytes())
-    archive=ROOT/record['archive']
-    if archive.stat().st_size!=record['bytes'] or sha(archive)!=record['sha256']:
-        raise ValueError('Scientific archive identity differs')
-    with zipfile.ZipFile(archive) as z:
-        for p in sorted((ROOT/'simulation').rglob('*')):
-            if p.is_file():
-                member=record['root']+'/frozen_simulation/'+p.relative_to(ROOT/'simulation').as_posix()
-                if hashlib.sha256(z.read(member)).hexdigest()!=sha(p):raise ValueError('Visible scientific source differs: '+member)
-    return {'status':'PASS_KIT_INTEGRITY','version':VERSION,**result,'oa_projection':projection,
-            'scientific_archive_sha256':record['sha256'],
-            'scope':'Closed file identities and scientific source projection; not a publication approval or a new experiment.'}
-
-def make_work(path):
-    work=path.resolve()
-    if work==ROOT or ROOT in work.parents or work in ROOT.parents:
-        raise ValueError('Choose a new work directory outside the kit and its ancestors')
-    if work.exists() and (not work.is_dir() or any(work.iterdir())):
-        raise ValueError('Work directory must be new or empty; existing work is never overwritten')
-    work.mkdir(parents=True,exist_ok=True)
-    return work
-
-def extract_checked(source,destination,strip_root):
-    destination.mkdir(parents=True,exist_ok=False);count=0
-    with zipfile.ZipFile(source) as z:
-        seen=set()
-        for item in z.infolist():
-            if item.is_dir():continue
-            rel=safe_relative(item.filename)
-            if item.filename in seen or stat.S_ISLNK(item.external_attr>>16):raise ValueError('Duplicate or symlink archive member')
-            seen.add(item.filename)
-            if len(rel.parts)<2 or rel.parts[0]!=strip_root:raise ValueError('Unexpected scientific archive root')
-            output=destination.joinpath(*rel.parts[1:]);output.parent.mkdir(parents=True,exist_ok=True)
-            with z.open(item) as incoming,output.open('xb') as outgoing:shutil.copyfileobj(incoming,outgoing,1024*1024)
-            count+=1
-    return count
-
-def run_logged(command,work,label):
-    environment=dict(os.environ);environment['PYTHONDONTWRITEBYTECODE']='1';environment['PYTHONUTF8']='1'
-    with (work/(label+'.stdout.log')).open('w',encoding='utf-8') as out,(work/(label+'.stderr.log')).open('w',encoding='utf-8') as err:
-        process=subprocess.run(command,cwd=work,env=environment,stdout=out,stderr=err,check=False)
-    if process.returncode:raise RuntimeError(label+' failed; inspect the logs in '+str(work))
-
+def load(p):return json.loads(Path(p).read_text(encoding='utf-8'))
+def digest(p):return hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('operation',choices=['verify','oa','prepare-simulation'])
-    parser.add_argument('--work-dir',type=Path,help='New or empty directory outside the kit')
-    args=parser.parse_args()
-    if sys.version_info<(3,12):parser.error('Python 3.12 or newer is required; the recorded runtime is Python 3.12')
-    if args.operation!='verify' and args.work_dir is None:parser.error('--work-dir is required for this operation')
-    started=time.monotonic();verification=verify_kit()
-    if args.operation=='verify':print(json.dumps(verification,indent=2));return
-    if args.operation=='oa':
-        try:importlib.metadata.version('jsonschema')
-        except importlib.metadata.PackageNotFoundError:parser.error('Install requirements-oa.txt in a separate environment before the offline replay')
-    work=make_work(args.work_dir)
-    receipt={'version':VERSION,'packaging_source':'PC1','operation':args.operation,'started_utc':datetime.now(timezone.utc).isoformat(),
-             'input_verification':verification,'python':platform.python_version(),'platform':platform.platform(),
-             'network_acquisition_requested':False,'monte_carlo_replications_executed':0,'native_windows_acceptance_claimed':False}
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('operation',choices=['verify','protocol','stored-simulation','oa','selection','controlled-selected','controlled-all','fat-checks','fat-run'])
+    p.add_argument('--work-dir',type=Path)
+    p.add_argument('--csv',type=Path,help='Only fat-run: authorised exact canonical CSV; never copied into this payload.')
+    p.add_argument('--node',default='node')
+    p.add_argument('--allow-git-metadata',action='store_true')
+    a=p.parse_args()
+    if a.operation=='verify':
+        print(json.dumps(verify(ROOT,a.allow_git_metadata,True),indent=2));return 0
+    if a.work_dir is None:p.error('--work-dir is required')
+    out=a.work_dir.resolve()
+    if out.exists() or out==ROOT or ROOT in out.parents or out in ROOT.parents:p.error('Choose a new work directory outside and separate from the scientific payload.')
+    if a.operation=='fat-run' and a.csv is None:p.error('--csv is required for intentional controlled-data execution')
+    if a.operation!='fat-run' and a.csv is not None:p.error('--csv is only accepted by fat-run')
+    initial=verify(ROOT,a.allow_git_metadata,False)
+    out.mkdir(parents=True)
+    receipt={'operation':a.operation,'status':'RUNNING','initial_integrity':initial,'steps':[],'network_requests':0,'Monte_Carlo_replications':0,'controlled_microdata_execution_requested':a.operation=='fat-run'}
+    def run(label,args,expected=None):
+        cmd=[str(x) for x in args]
+        started=time.perf_counter()
+        with (out/(label+'.log')).open('w',encoding='utf-8') as log:
+            r=subprocess.run(cmd,cwd=ROOT,stdout=log,stderr=subprocess.STDOUT)
+        step={'label':label,'returncode':r.returncode,'seconds':time.perf_counter()-started,'log':label+'.log'}
+        receipt['steps'].append(step)
+        if r.returncode:raise RuntimeError(label+' failed; inspect its external log')
+        if expected is not None:
+            path,status=expected
+            data=load(path)
+            if data.get('status')!=status:raise RuntimeError(label+' returned a non-passing scientific status')
+        return step
+    py=[sys.executable,'-B']
+    started=time.perf_counter()
     try:
-        if args.operation=='oa':
-            output=work/'oa_replay'
-            run_logged([sys.executable,'-B','-X','utf8',str(ROOT/'oa/04_CODE_AND_PROTOCOL/replay_oa_r14_1.py'),'--bundle',str(ROOT/'oa'),'--output',str(output)],work,'oa_replay')
-            report=json.loads((output/'R14_1_OFFLINE_REPLAY_REPORT.json').read_bytes())
-            if report['status']!='PASS_OFFLINE_RECOVERY_REPLAY' or not all(report['byte_identical_substantive_outputs'].values()):raise ValueError('OA replay did not establish six substantive exact matches')
-            receipt['oa_replay']=report
-        elif args.operation=='prepare-simulation':
-            identity=json.loads((ROOT/'evidence/SCIENTIFIC_ARCHIVE_IDENTITY_PC1.json').read_bytes())
-            output=work/'scientific_records'
-            receipt['extracted_members']=extract_checked(ROOT/identity['archive'],output,identity['root'])
-            receipt['scientific_records_verification']=verify_manifest(output)
-            receipt['scientific_root']=str(output)
-            receipt['simulation_root']=str(output/'frozen_simulation')
-            receipt['scope']='Verified extraction only. No simulator, numerical validator, scientific reconciliation or private-input replay is executed.'
-        if verify_kit()!=verification:raise ValueError('Distributed kit changed during execution')
-        receipt['status']='PASS'
-    except Exception as exc:
-        receipt['status']='FAIL';receipt['error']=type(exc).__name__+': '+str(exc)
-        dump(work/RECEIPT_NAME,receipt);raise
-    receipt['completed_utc']=datetime.now(timezone.utc).isoformat();receipt['duration_seconds']=round(time.monotonic()-started,3);receipt['kit_unchanged']=True
-    dump(work/RECEIPT_NAME,receipt)
-    print(json.dumps({'status':'PASS','operation':args.operation,'receipt':str(work/RECEIPT_NAME)},indent=2))
-
-if __name__=='__main__':
-    try:main()
-    except (OSError,ValueError,RuntimeError,KeyError,zipfile.BadZipFile) as exc:
-        print('ERROR: '+str(exc),file=sys.stderr);raise SystemExit(2)
+        if a.operation=='protocol':
+            s=ROOT/'simulation'
+            run('protocol',py+[s/'03_EXECUTABLE/run_protocol.py','--protocol',s/'02_FROZEN_PROTOCOL/eint_r2_decision_protocol.yml','--freeze',s/'02_FROZEN_PROTOCOL/eint_r2_decision_protocol.freeze.json','--output-dir',out/'protocol','--mode','validate'])
+            data=load(out/'protocol/PROTOCOL_VALIDATION.json')
+            if not all(data[k]['status']=='PASS' for k in ['protocol','freeze']):raise RuntimeError('Protocol/freeze check failed')
+            receipt['status']='PASS_PROTOCOL_VALIDATION'
+        elif a.operation=='stored-simulation':
+            s=ROOT/'simulation'
+            receipt['table_archive']=verify_archive(s/'retained_metric_tables.zip',out/'tables')
+            tables=out/'tables/09_R4_FULL_REPRODUCTION/outputs'
+            report=out/'STORED_TABLE_VALIDATION.json'
+            run('stored_moments',py+[s/'08_R3_VERIFICATION/computation/validate_full_outputs_r3.py','--s2-root',s,'--cell-csv',tables/'CELL_METRIC_SUMMARY.csv','--stream-csv',tables/'STREAM_METRIC_SUMMARY.csv','--scope','full','--execution-summary',s/'09_R4_FULL_REPRODUCTION/outputs/EXECUTION_SUMMARY.json','--output',report],(report,'PASS'))
+            receipt['status']='PASS_STORED_VALIDATION'
+        elif a.operation=='oa':
+            report=out/'OA_CHECK.json'
+            run('openalex',py+[ROOT/'empirical/replay_openalex.py','--output',report],(report,'PASS_OFFLINE_EXACT_RECONSTRUCTION'))
+            receipt['status']='PASS_OFFLINE_OA_REPLAY'
+        elif a.operation=='selection':
+            report=out/'SELECTION_CHECK.json'
+            run('selection',py+[ROOT/'empirical/code/verify_selection_properties.py','--output',report])
+            data=load(report)
+            if data.get('status')!='PASS':raise RuntimeError('Finite selection properties did not pass')
+            receipt['status']='PASS_FINITE_SELECTION_CHECKS'
+        elif a.operation=='controlled-selected':
+            c=ROOT/'controlled_audit';case=c/'scenarios/cases/sparse_block__bronze_green__rho05__B02.json'
+            run('selected_principal',py+[c/'engine/exact_auditor.py',case,out/'principal.json'])
+            run('selected_reference',py+[c/'oracle/independent_reference.py',case,'--out',out/'reference.json'])
+            checks=[]
+            for name,stored,ignored in [('principal','engine/oa_results/audit_0605.json',{'timings_seconds','execution_binding'}),('reference','oracle/oa_results/reference_0605.json',{'runtime_seconds'})]:
+                original=load(c/stored);fresh=load(out/(name+'.json'))
+                original={k:v for k,v in original.items() if k not in ignored};fresh={k:v for k,v in fresh.items() if k not in ignored}
+                if original!=fresh:raise RuntimeError('Selected '+name+' scientific result mismatch')
+                checks.append({'implementation':name,'scientific_result_exact':True,'excluded_non_scientific_fields':sorted(ignored)})
+            receipt['selected_case_checks']=checks
+            receipt['status']='PASS_SELECTED_CASE_REPLAY'
+        elif a.operation=='controlled-all':
+            report=out/'controlled/FULL_REPLAY_REPORT.json'
+            run('controlled_full',py+[ROOT/'controlled_audit/reproduce.py','--out',out/'controlled'])
+            # The unchanged component writes its documented final report name.
+            candidates=[x for x in (out/'controlled').glob('*.json') if load(x).get('status')=='PASS_FULL_REPLAY']
+            if not candidates:raise RuntimeError('Full controlled replay did not produce PASS_FULL_REPLAY')
+            receipt['controlled_report']=candidates[0].relative_to(out).as_posix()
+            receipt['status']='PASS_CONTROLLED_FULL_REPLAY'
+        elif a.operation=='fat-checks':
+            report=out/'fat_checks.json'
+            run('fat_bounded',py+[ROOT/'fat/check_projection.py','--out',report,'--node',a.node],(report,'PASS_BOUNDED_FAT_PROJECTION_CHECKS'))
+            receipt['status']='PASS_BOUNDED_FAT_CHECKS'
+        elif a.operation=='fat-run':
+            f=ROOT/'fat';raw=a.csv.resolve()
+            private=out/'protected';public=out/'public';public.mkdir()
+            run('fat_producer',py+[f/'run_fat.py','--csv',raw,'--private-out',private,'--public-receipt',public/'producer.json','--node',a.node])
+            run('fat_independent',py+[f/'independent/verify_fat_r141.py','--protocol',f/'protocol/empirical_design.json','--amendment',f/'protocol/recovery_amendment.json','--amendment-sha256',digest(f/'protocol/recovery_amendment.json'),'--raw',raw,'--run',private,'--historical-source',f/'baselines/historical_source_root/historical_source/weighted_sensitivity.html','--public-report',public/'independent.json','--private-report',private/'independent_private_report.json'])
+            result=load(public/'independent.json')
+            if not str(result.get('status','')).startswith('PASS'):raise RuntimeError('Independent FAT verification failed')
+            receipt['status']='PASS_CONTROLLED_FAT_RUN_WITH_OUTPUTS_WITHHELD'
+            receipt['withholding']='All controlled records, four newer numerical blocks, the new eligible roster and exact eligible count remain withheld. No release approval follows from this status.'
+        receipt['final_integrity']=verify(ROOT,a.allow_git_metadata,False)
+    except Exception as e:
+        receipt['status']='FAIL';receipt['error']=type(e).__name__+': '+str(e)
+    receipt['elapsed_seconds']=time.perf_counter()-started
+    (out/'EXECUTION_RECEIPT.json').write_text(json.dumps(receipt,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(receipt,indent=2))
+    return 1 if receipt['status']=='FAIL' else 0
+if __name__=='__main__':raise SystemExit(main())

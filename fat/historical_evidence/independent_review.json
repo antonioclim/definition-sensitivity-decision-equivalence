@@ -1,0 +1,38 @@
+{
+  "projection_notice": "Historical scientific evidence, not execution of the present packaging projection. Source identities and numerical results retain their original scope; administrative phase fields are omitted.",
+  "original_sha256": "be001527c84f23fcc57cc359afd3c2c92344b934e63c1b873fcce14da50f5086",
+  "historical_record": {
+    "status": "PASS_INDEPENDENT_FAT_RECONSTRUCTION_AND_REGISTERED_DIAGNOSTICS",
+    "created_utc": "2026-11-11T21:51:19.957461+00:00",
+    "gates": {
+      "registered_input_identity": true,
+      "registered_global_taxonomy": true,
+      "registered_weight_eligibility": true,
+      "registered_minimum_common_universe_gate": true,
+      "legacy_parser_and_registered_rate_reconciliation": true,
+      "weighted_normalisation": true,
+      "matched_row_normalisation": true,
+      "weighted_point_results": true,
+      "matched_row_point_results": true,
+      "registered_point_tie_sensitivity": true,
+      "explicit_cardinalities_and_matched_row_scope": true
+    },
+    "maximum_exact_numeric_residual": "0",
+    "maximum_exact_rate_to_legacy_float_difference": 3.3306690738754696e-16,
+    "maximum_exact_rate_summary_to_legacy_float_difference": 2.220446049250313e-16,
+    "legacy_rate_reconciliation_tolerance": 1e-12,
+    "new_FAT_numeric_blocks": "WITHHELD",
+    "exact_eligible_count": "WITHHELD",
+    "code_sha256": "5b6d33401ae4d81c9438072bf3de8a78636f1e9e0c7de9f4f89659bf45e7ccdb",
+    "math_module_sha256": "66e5f4c962a743997065a9c29e0fca57101df3fcfaaaa8ed3b38cccad6996310",
+    "protocol_sha256": "cde4280396ac29ba8cb840148bb019ec5a5d75da1f42b7d17cbe09f11b0358e4",
+    "amendment_sha256": "fe1cd65bf92b814575d0096b27ef99c9b2f5e25cdd5d4c99eaffdb9e58c52f7d",
+    "scope": "New independent CSV reconstruction and registered exact calculations in recovery; no producer/core imports",
+    "limits": [
+      "Historical R14 output bytes and its original verifier were not recovered.",
+      "Historical JavaScript replay is performed by the producer; this verifier does not certify native browser or Windows execution.",
+      "No new FAT release approval; raw source rows, eligible roster, source-level metrics and all new numerical blocks remain protected.",
+      "Unused unresolved-weight totals and producer per-row digest are not reconstructed here."
+    ]
+  }
+}

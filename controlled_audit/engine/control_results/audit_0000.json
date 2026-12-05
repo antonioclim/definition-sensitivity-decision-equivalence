@@ -1,0 +1,351 @@
+{
+  "definition_vector_counts": {
+    "D1": 2,
+    "D2": 2
+  },
+  "domain": {
+    "enumerated_input_assignments": 2,
+    "feasible_assignments": 2,
+    "mode": "local_option_product_filtered_by_constraints",
+    "raw_local_product_size": 2,
+    "rejected_by_constraints": 0,
+    "state_count": 3,
+    "unit_count": 2
+  },
+  "execution_binding": {
+    "input_sha256": "5a8a7b0ef7150f50d04457b941fcef1d0ba016123fc247d3097b45537e02afde",
+    "protocol_sha256": "1aad8c774de8ebd80683d16802e81bfc61f14e2db0da4e44aa7389a9f8060ad1"
+  },
+  "limits": {
+    "max_ablation_pairs": 1000000,
+    "max_domain_size": 100000,
+    "max_interval_sets": 100000,
+    "max_seconds": 30
+  },
+  "method_claim": "Exact finite enumeration and elementary image/rectangle calculations; no algorithmic novelty or efficiency superiority claim",
+  "queries": {
+    "broad_vs_narrow": {
+      "assignment_count_interpretation": "Finite enumerated assignments, not empirical probabilities",
+      "candidate_definition": "D2",
+      "candidate_selected_set_sources": [
+        {
+          "assignment": [
+            "o1",
+            "o0"
+          ],
+          "rates": {
+            "U1": "1",
+            "U2": "7/10"
+          },
+          "selected": [
+            "U1"
+          ]
+        },
+        {
+          "assignment": [
+            "o0",
+            "o0"
+          ],
+          "rates": {
+            "U1": "3/5",
+            "U2": "7/10"
+          },
+          "selected": [
+            "U2"
+          ]
+        }
+      ],
+      "common_selected_pair_count": 2,
+      "coordinate_rectangle_ablation": {
+        "candidate_selected_set_count": 2,
+        "extra_losses_relative_to_common": [
+          "2"
+        ],
+        "extra_losses_relative_to_vector_product": [],
+        "loss_witnesses": {
+          "0": {
+            "candidate": [
+              "U1"
+            ],
+            "fn": [],
+            "fp": [],
+            "joint_categorical_feasibility_claimed": false,
+            "loss": "0",
+            "rates_candidate": {
+              "U1": "1",
+              "U2": "7/10"
+            },
+            "rates_reference": {
+              "U1": "3/5",
+              "U2": "3/10"
+            },
+            "reference": [
+              "U1"
+            ]
+          },
+          "2": {
+            "candidate": [
+              "U1"
+            ],
+            "fn": [
+              "U2"
+            ],
+            "fp": [
+              "U1"
+            ],
+            "joint_categorical_feasibility_claimed": false,
+            "loss": "2",
+            "rates_candidate": {
+              "U1": "1",
+              "U2": "7/10"
+            },
+            "rates_reference": {
+              "U1": "1/5",
+              "U2": "3/10"
+            },
+            "reference": [
+              "U2"
+            ]
+          }
+        },
+        "losses": [
+          "0",
+          "2"
+        ],
+        "normalised_losses": [
+          "0",
+          "1"
+        ],
+        "reference_selected_set_count": 2,
+        "selected_set_pair_count": 4,
+        "semantics": "Independent closed coordinate rectangles for candidate and reference; categorical and common-world constraints are removed"
+      },
+      "cost_fn": "1",
+      "cost_fp": "1",
+      "guaranteed": {
+        "candidate": [],
+        "fn": [],
+        "fp": [],
+        "reference": []
+      },
+      "interval_hull": {
+        "intermediate_values_are_not_asserted_attainable": true,
+        "lower": "0",
+        "upper": "0"
+      },
+      "loss_assignment_counts": {
+        "0": 2
+      },
+      "loss_witnesses": {
+        "0": {
+          "assignment": [
+            "o0",
+            "o0"
+          ],
+          "candidate": [
+            "U2"
+          ],
+          "counts": {
+            "U1": {
+              "a": 2,
+              "b": 4,
+              "c": 4
+            },
+            "U2": {
+              "a": 3,
+              "b": 4,
+              "c": 3
+            }
+          },
+          "fn": [],
+          "fp": [],
+          "loss": "0",
+          "rates_candidate": {
+            "U1": "3/5",
+            "U2": "7/10"
+          },
+          "rates_reference": {
+            "U1": "1/5",
+            "U2": "3/10"
+          },
+          "reference": [
+            "U2"
+          ]
+        }
+      },
+      "losses": [
+        "0"
+      ],
+      "maximum": "0",
+      "member_quantifiers": {
+        "guaranteed": "The unit is present in every feasible common assignment",
+        "possible": "For each listed unit there exists a feasible common assignment",
+        "possible_members_are_not_asserted_simultaneous": true
+      },
+      "minimum": "0",
+      "normalised_losses": [
+        "0"
+      ],
+      "possible": {
+        "candidate": [
+          "U1",
+          "U2"
+        ],
+        "fn": [],
+        "fp": [],
+        "reference": [
+          "U1",
+          "U2"
+        ]
+      },
+      "possible_fn_witness_assignments": {},
+      "possible_fp_witness_assignments": {},
+      "reference_definition": "D1",
+      "reference_selected_set_sources": [
+        {
+          "assignment": [
+            "o1",
+            "o0"
+          ],
+          "rates": {
+            "U1": "3/5",
+            "U2": "3/10"
+          },
+          "selected": [
+            "U1"
+          ]
+        },
+        {
+          "assignment": [
+            "o0",
+            "o0"
+          ],
+          "rates": {
+            "U1": "1/5",
+            "U2": "3/10"
+          },
+          "selected": [
+            "U2"
+          ]
+        }
+      ],
+      "rule": {
+        "k": 1,
+        "kind": "highest_k"
+      },
+      "vector_product_ablation": {
+        "candidate_selected_set_count": 2,
+        "complete_candidate_vector_count": 2,
+        "complete_reference_vector_count": 2,
+        "extra_losses_relative_to_common": [
+          "2"
+        ],
+        "loss_witnesses": {
+          "0": {
+            "candidate": [
+              "U2"
+            ],
+            "candidate_source_assignment": [
+              "o0",
+              "o0"
+            ],
+            "fn": [],
+            "fp": [],
+            "joint_categorical_feasibility_claimed": false,
+            "loss": "0",
+            "rates_candidate": {
+              "U1": "3/5",
+              "U2": "7/10"
+            },
+            "rates_reference": {
+              "U1": "1/5",
+              "U2": "3/10"
+            },
+            "reference": [
+              "U2"
+            ],
+            "reference_source_assignment": [
+              "o0",
+              "o0"
+            ]
+          },
+          "2": {
+            "candidate": [
+              "U2"
+            ],
+            "candidate_source_assignment": [
+              "o0",
+              "o0"
+            ],
+            "fn": [
+              "U1"
+            ],
+            "fp": [
+              "U2"
+            ],
+            "joint_categorical_feasibility_claimed": false,
+            "loss": "2",
+            "rates_candidate": {
+              "U1": "3/5",
+              "U2": "7/10"
+            },
+            "rates_reference": {
+              "U1": "3/5",
+              "U2": "3/10"
+            },
+            "reference": [
+              "U1"
+            ],
+            "reference_source_assignment": [
+              "o1",
+              "o0"
+            ]
+          }
+        },
+        "losses": [
+          "0",
+          "2"
+        ],
+        "normalised_losses": [
+          "0",
+          "1"
+        ],
+        "reference_selected_set_count": 2,
+        "selected_set_pair_count": 4,
+        "semantics": "Cartesian product of complete feasible rate-vector images; evaluated exactly through their deterministic selected-set images"
+      }
+    }
+  },
+  "rate_bounds": {
+    "D1": {
+      "lower": {
+        "U1": "1/5",
+        "U2": "3/10"
+      },
+      "upper": {
+        "U1": "3/5",
+        "U2": "3/10"
+      }
+    },
+    "D2": {
+      "lower": {
+        "U1": "3/5",
+        "U2": "7/10"
+      },
+      "upper": {
+        "U1": "1",
+        "U2": "7/10"
+      }
+    }
+  },
+  "scenario_id": "control_pairing_A",
+  "schema_version": "TASM-CA-1",
+  "status": "EXACT_FINITE_DOMAIN_COMPLETE",
+  "timings_seconds": {
+    "ablations_and_finalisation": 0.00014418700015994546,
+    "enumeration": 0.0002638359999309614,
+    "total": 0.00040802300009090686
+  },
+  "world_digest_encoding": "Input assignment order; compact sort_keys=True ASCII JSON row plus LF; row keys assignment and queries; each query candidate,reference,loss",
+  "world_digest_sha256": "0843f0b28c4530d6f4756b6a35727ce822097cbfa511714ea7f6c0128dc04197"
+}

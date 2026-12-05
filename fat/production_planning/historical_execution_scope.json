@@ -1,0 +1,37 @@
+{
+  "created_utc": "2026-11-11T21:57:12.599557+00:00",
+  "acceptance_gates": {
+    "recovered_public_sources_match_frozen_registry": true,
+    "canonical_input_matches_registered_identity": true,
+    "numbered_amendment_precedes_new_FAT_parsing_and_calculation": true,
+    "unchanged_legacy_HTML_and_replay_adapter_pass": true,
+    "new_exact_reconstruction_reconciles_original_parser_and_released_rates": true,
+    "registered_P1_P2_and_S1_through_S5_executed": true,
+    "new_full_result_review_independent_of_producer_and_frozen_core_passes": true,
+    "shipped_minimal_dependency_tree_replayed": true,
+    "deterministic_private_results_match_between_two_new_executions": true
+  },
+  "new_numerical_blocks": {
+    "FAT_PRIMARY": "WITHHELD",
+    "FAT_SECONDARY_RULES_COSTS": "WITHHELD",
+    "FAT_MATCHED_ROW_WEIGHTING": "WITHHELD",
+    "FAT_TIES": "WITHHELD"
+  },
+  "exact_eligible_count": "WITHHELD",
+  "new_eligible_roster": "WITHHELD",
+  "protected_output_digests": "NOT_PUBLISHED",
+  "maximum_new_exact_numeric_residual": "0",
+  "maximum_legacy_replay_numeric_residual": 0,
+  "new_MC_replications": 0,
+  "native_Windows_execution": false,
+  "native_browser_execution": false,
+  "evidence_scope": "Historical recorded verification, not a new execution or human peer review. This review package contains only permitted aggregate evidence. No controlled CSV, new result blocks, exact newly eligible count or protected record-level output is included.",
+  "retention_deviation": "The preceding execution artifacts were not recovered. A subsequent reconstruction was recorded with its own inputs and times, not backdated or substituted as the missing run.",
+  "limitations": [
+    "No complete cumulative non-reconstruction certification or new clearance to distribute the withheld result blocks.",
+    "Original data download date remains unestablished.",
+    "Historical numerical pass labels do not establish native Windows acceptance or editorial acceptance.",
+    "No new production-planning reconstruction was run while preparing this review projection."
+  ],
+  "original_evidence_sha256": "5a040c22da7b1576aac81703bcef7c026b7eee01ed3f3d71a6dab179e3667e17"
+}

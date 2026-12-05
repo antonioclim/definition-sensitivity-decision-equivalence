@@ -1,0 +1,32 @@
+{
+  "schema": "ODSA_RECOVERY_SCIENTIFIC_PROJECTION_1",
+  "projection_notice": "Scientific projection of the retained recovery amendment. The original timestamp and hash identify historical evidence, not a new preregistration. Administrative author instructions and working-copy locators are omitted; scientific choices, withholding and prior-result exposure are retained.",
+  "original_sha256": "fe1cd65bf92b814575d0096b27ef99c9b2f5e25cdd5d4c99eaffdb9e58c52f7d",
+  "amendment_id": "ODSA-R14.1-A01-RECOVERY-20261111",
+  "original_created_utc": "2026-11-11T21:45:51.690339+00:00",
+  "status": "SCIENTIFIC_PROJECTION_OF_RECORDED_RECOVERY_AMENDMENT",
+  "historical_status": "FROZEN_BEFORE_RECOVERY_ACQUISITION_AND_EMPIRICAL_CALCULATIONS",
+  "retention_failure": "The preceding acquisition/execution payload was not retained. The replacement execution is distinct; previous narrative outcomes are not evidence of recovered original bytes.",
+  "prior_exposure": "Earlier empirical and simulation results were already known before the recorded recovery execution.",
+  "canonical_FAT_input": {
+    "bytes": 19633172,
+    "sha256": "f61a2c6e09f4763818ae1d4db8b330e97bffd8bb0824c2d833b79d728152bd17"
+  },
+  "unchanged_choices": [
+    "EU27 roster and ISO priority",
+    "2024 article core cohort and institution-country filter",
+    "All 27 exact URLs",
+    "Six-state partition and literal unknown bucket",
+    "D1/D2/D3 and Q memberships",
+    "Common universe, denominator and equal-unit aggregation",
+    "Primary lowest_3, secondary highest_3 and strict below_one_quarter",
+    "Registered semantic/action cost schedules",
+    "Exact rational arithmetic, exact ties and separate 1e-12 diagnostic",
+    "S5/S6 marginal envelopes and absence of joint loss extrema",
+    "FAT input identity, taxonomy, weights, common eligibility and matched-row sensitivity",
+    "All four FAT numerical blocks and exact eligible n remain WITHHELD"
+  ],
+  "FAT_release_decision": "WITHHOLD_ALL_FOUR_NEW_BLOCKS_AND_EXACT_ELIGIBLE_COUNT. No attempt to reverse the previously reported unresolved cumulative-release decision during recovery.",
+  "new_MC_replications": 0,
+  "boundary": "No microdata, private intermediate records, new eligible roster, exact eligible count or four newer FAT numerical blocks are released. Successful computation does not change this boundary."
+}

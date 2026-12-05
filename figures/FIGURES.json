@@ -1,0 +1,152 @@
+{
+  "schema": "EDITABLE_FIGURES_1.0",
+  "title": "Definition sensitivity and decision equivalence in science and technology indicators",
+  "figure_count": 5,
+  "figures": [
+    {
+      "figure": 1,
+      "caption": "captions/Figure1.txt",
+      "page_mm": [
+        119,
+        111
+      ],
+      "native_source": "native/Figure1.odg",
+      "flat_native_source": "native/Figure1.fodg",
+      "editable_vector_source": "svg/Figure1.svg",
+      "scene": "reference_scenes/Figure1.json",
+      "retained_csv": [
+        "data/Figure_1_architecture_register.csv"
+      ],
+      "png": "png_1200dpi/Figure1.png",
+      "png_pixels": [
+        5623,
+        5245
+      ],
+      "png_dpi": 1200,
+      "raster_provenance": "Fresh rasterisation of the corresponding vector PDF, with no raster upscaling.",
+      "native_objects": 27,
+      "native_text_frames": 14,
+      "native_bar_groups": 0,
+      "editability": "Separate native text, vector shapes and lines; no embedded raster picture. Drawing geometry is not a live spreadsheet chart.",
+      "font": "Liberation Sans",
+      "scientific_scope": "Conceptual workflow"
+    },
+    {
+      "figure": 2,
+      "caption": "captions/Figure2.txt",
+      "page_mm": [
+        119,
+        145
+      ],
+      "native_source": "native/Figure2.odg",
+      "flat_native_source": "native/Figure2.fodg",
+      "editable_vector_source": "svg/Figure2.svg",
+      "scene": "reference_scenes/Figure2.json",
+      "retained_csv": [
+        "data/Figure_2_ablation_event_frequencies.csv"
+      ],
+      "png": "png_1200dpi/Figure2.png",
+      "png_pixels": [
+        5623,
+        6851
+      ],
+      "png_dpi": 1200,
+      "raster_provenance": "Fresh rasterisation of the corresponding vector PDF, with no raster upscaling.",
+      "native_objects": 156,
+      "native_text_frames": 28,
+      "native_bar_groups": 7,
+      "editability": "Separate native text, vector shapes and lines; no embedded raster picture. Drawing geometry is not a live spreadsheet chart.",
+      "font": "Liberation Sans",
+      "scientific_scope": "Retained synthetic/deterministic summaries"
+    },
+    {
+      "figure": 3,
+      "caption": "captions/Figure3.txt",
+      "page_mm": [
+        119,
+        191
+      ],
+      "native_source": "native/Figure3.odg",
+      "flat_native_source": "native/Figure3.fodg",
+      "editable_vector_source": "svg/Figure3.svg",
+      "scene": "reference_scenes/Figure3.json",
+      "retained_csv": [
+        "data/Figure_3_panel_A_reference_rates_mae.csv",
+        "data/Figure_3_panel_B_reference_ordering.csv",
+        "data/Figure_3_panel_C_unmatched_objective.csv"
+      ],
+      "png": "png_1200dpi/Figure3.png",
+      "png_pixels": [
+        5623,
+        9024
+      ],
+      "png_dpi": 1200,
+      "raster_provenance": "Fresh rasterisation of the corresponding vector PDF, with no raster upscaling.",
+      "native_objects": 215,
+      "native_text_frames": 57,
+      "native_bar_groups": 6,
+      "editability": "Separate native text, vector shapes and lines; no embedded raster picture. Drawing geometry is not a live spreadsheet chart.",
+      "font": "Liberation Sans",
+      "scientific_scope": "Retained synthetic/deterministic summaries"
+    },
+    {
+      "figure": 4,
+      "caption": "captions/Figure4.txt",
+      "page_mm": [
+        119,
+        110
+      ],
+      "native_source": "native/Figure4.odg",
+      "flat_native_source": "native/Figure4.fodg",
+      "editable_vector_source": "svg/Figure4.svg",
+      "scene": "reference_scenes/Figure4.json",
+      "retained_csv": [
+        "data/Figure_4_unresolved_determinacy.csv"
+      ],
+      "png": "png_1200dpi/Figure4.png",
+      "png_pixels": [
+        5623,
+        5197
+      ],
+      "png_dpi": 1200,
+      "raster_provenance": "Fresh rasterisation of the corresponding vector PDF, with no raster upscaling.",
+      "native_objects": 276,
+      "native_text_frames": 23,
+      "native_bar_groups": 12,
+      "editability": "Separate native text, vector shapes and lines; no embedded raster picture. Drawing geometry is not a live spreadsheet chart.",
+      "font": "Liberation Sans",
+      "scientific_scope": "Retained synthetic/deterministic summaries"
+    },
+    {
+      "figure": 5,
+      "caption": "captions/Figure5.txt",
+      "page_mm": [
+        157.48,
+        179.07
+      ],
+      "native_source": "native/Figure5.odg",
+      "flat_native_source": null,
+      "editable_vector_source": "svg/Figure5.svg",
+      "scene": "reference_scenes/Figure5.json",
+      "retained_csv": [
+        "data/Figure5_country_counts.csv",
+        "data/Figure5_rates.csv",
+        "data/Figure5_semantic_loss.csv",
+        "data/Figure5_selected_sets.csv"
+      ],
+      "png": "png_1200dpi/Figure5.png",
+      "png_pixels": [
+        7440,
+        8460
+      ],
+      "png_dpi": 1200,
+      "raster_provenance": "Fresh rasterisation of the corresponding vector PDF, with no raster upscaling.",
+      "native_objects": 99,
+      "native_text_frames": 63,
+      "native_bar_groups": 0,
+      "editability": "Separate native text, vector shapes and lines; no embedded raster picture. Drawing geometry is not a live spreadsheet chart.",
+      "font": "DejaVu Sans",
+      "scientific_scope": "Exact recalculation from retained OA country counts"
+    }
+  ]
+}

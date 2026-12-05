@@ -1,0 +1,74 @@
+{
+  "projection_notice": "Historical scientific evidence, not execution of the present packaging projection. Source identities and numerical results retain their original scope; administrative phase fields are omitted.",
+  "original_sha256": "3d87c4d45d60704759d3ff8fbee2a65ceb6ff44988b5775aa4266525aa4b024c",
+  "historical_record": {
+    "schema_version": "R14.1-FAT-public-receipt-1.0",
+    "version": "R14.1",
+    "status": "PASS_NEW_CONTROLLED_FAT_EXECUTION_AWAITING_INDEPENDENT_RESULT_REVIEW",
+    "started_utc": "2026-11-11T21:49:25.667084+00:00",
+    "completed_utc": "2026-11-11T21:49:29.600746+00:00",
+    "runtime": {
+      "python": "3.12.14",
+      "platform": "linux",
+      "jsonschema": "4.26.0",
+      "node": "v24.22.1"
+    },
+    "identities_of_public_sources_and_code": {
+      "R13_protocol": "cde4280396ac29ba8cb840148bb019ec5a5d75da1f42b7d17cbe09f11b0358e4",
+      "recovery_amendment": "fe1cd65bf92b814575d0096b27ef99c9b2f5e25cdd5d4c99eaffdb9e58c52f7d",
+      "registered_CSV": "f61a2c6e09f4763818ae1d4db8b330e97bffd8bb0824c2d833b79d728152bd17",
+      "frozen_core": "221afe006b7d799b2f5044b5cbb0c61ba8b3f46304d6abb1d0003169715f0541",
+      "frozen_executor": "041578bbcd531e0b8b97cd8960240c01f556f554b12029ea4e5750f0493f5bf0",
+      "new_producer": "e5d849d4dbd9132322368e92216134edfe49bd896f33a60300ce03eed892de17",
+      "new_private_capture_adapter": "be8ce073d33cbc8e7d2068e2815b3de4a24cec3d9990d3b52dabd6c2867c1050",
+      "unchanged_historical_replay_adapter": "a8e080e44b9fb8e39556cd9aebdb973f7d7c9e012e3b6123c72228bceef4a0d2"
+    },
+    "fixed_gates": {
+      "frozen_protocol_and_recovery_amendment_identity": true,
+      "registered_CSV_identity": true,
+      "unchanged_historical_HTML_replay": true,
+      "independent_CSV_parser_selected_tokens": true,
+      "independent_taxonomy_and_legacy_weight_classification": true,
+      "global_and_source_counts_and_suppression": true,
+      "exact_decimal_rates_and_released_rate_summaries_reconcile": true,
+      "registered_common_universe_minimum": true,
+      "weighted_input_and_output_contracts": true,
+      "matched_row_input_and_output_contracts": true,
+      "matched_row_same_universe": true,
+      "registered_S5_and_explicit_cardinalities_generated": true
+    },
+    "maximum_legacy_replay_numeric_residual": 0,
+    "exact_rate_reconciliation": {
+      "maximum_exact_rate_to_legacy_float_difference": 3.3306690738754696e-16,
+      "maximum_exact_rate_summary_to_legacy_float_difference": 2.220446049250313e-16,
+      "tolerance": 1e-12,
+      "scope": "Every original released definition rate and all released definition-rate summaries; original legacy replay separately checks all frozen public aggregate families."
+    },
+    "new_FAT_calculations": "Executed P1/P2 and S1-S5 with unchanged frozen R13 choices; all numerical outputs kept in protected working files.",
+    "release_decision": {
+      "blocks": {
+        "FAT_PRIMARY": "WITHHELD",
+        "FAT_SECONDARY_RULES_COSTS": "WITHHELD",
+        "FAT_MATCHED_ROW_WEIGHTING": "WITHHELD",
+        "FAT_TIES": "WITHHELD"
+      },
+      "exact_eligible_count": "WITHHELD",
+      "reason": "Recovery amendment preserves the unresolved cumulative-release decision; computation does not authorise release."
+    },
+    "new_MC_replications": 0,
+    "network_requests": 0,
+    "new_producer_login_or_access": false,
+    "private_output_hashes_published": false,
+    "source_ids_or_vectors_published": false,
+    "input_or_establishment_rows_published": false,
+    "data_dependent_check_counts_published": false,
+    "original_R14_bytes_recovered": false,
+    "historical_R14": "The unretained predecessor execution is not recovered by the recorded replacement execution.",
+    "limits": [
+      "New independent result verification is a separate step.",
+      "No native browser, Windows or Microsoft Word execution.",
+      "No new FAT unknown-state intervals or claim of complete joint non-reconstruction.",
+      "The unchanged legacy replay includes its historical sensitivity; those results are not relabelled as new R13 interval analyses."
+    ]
+  }
+}

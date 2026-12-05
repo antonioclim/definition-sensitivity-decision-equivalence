@@ -1,0 +1,243 @@
+{
+  "status": "PASS",
+  "arithmetic": "fractions.Fraction, exact rational values",
+  "top_k": {
+    "status": "PASS_FINITE_DOMAIN",
+    "state_count": 3,
+    "unit_counts": [
+      2,
+      3,
+      4
+    ],
+    "state_mass_denominator": 3,
+    "simplex_rows": 10,
+    "definitions": [
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "k_values": "1 through G-1",
+    "directions": [
+      "highest",
+      "lowest"
+    ],
+    "counts": {
+      "worlds": 11100,
+      "rule_cases": 64200,
+      "tie_free_cases": 17352,
+      "boundary_tied_cases_excluded_from_P4": 46848,
+      "initial_boundary_tie_free_cases": 33832,
+      "sufficient_margin_certificates": 7024
+    },
+    "negative_controls": {
+      "sufficient_margin_is_not_necessary": {
+        "world": [
+          [
+            "0",
+            "1/3",
+            "2/3"
+          ],
+          [
+            "1/3",
+            "0",
+            "2/3"
+          ],
+          [
+            "2/3",
+            "0",
+            "1/3"
+          ]
+        ],
+        "k": 1,
+        "direction": "highest",
+        "initial_margin": "1/3",
+        "largest_adverse_added_mass": "1/3",
+        "unchanged_set": [
+          2
+        ]
+      },
+      "weak_separation_does_not_guarantee_tie_independent_invariance": {
+        "world": [
+          [
+            "0",
+            "1/3",
+            "2/3"
+          ],
+          [
+            "1/3",
+            "0",
+            "2/3"
+          ]
+        ],
+        "k": 1,
+        "direction": "highest",
+        "initial_set": [
+          1
+        ],
+        "final_admissible_sets": [
+          [
+            0
+          ],
+          [
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "common_assignment": {
+    "status": "PASS_EXACT_FINITE_CONSTRUCTIONS",
+    "identical_marginal_rate_sets": true,
+    "nested_definitions": true,
+    "boundary_ties": false,
+    "objective": "narrow definition",
+    "rule": "highest one, fixed ascending index priority",
+    "models": {
+      "agreement": {
+        "cases": [
+          {
+            "state_masses": [
+              [
+                "1/5",
+                "2/5",
+                "2/5"
+              ],
+              [
+                "3/10",
+                "2/5",
+                "3/10"
+              ]
+            ],
+            "narrow_rates": [
+              "1/5",
+              "3/10"
+            ],
+            "broad_rates": [
+              "3/5",
+              "7/10"
+            ],
+            "objective_set": [
+              1
+            ],
+            "candidate_set": [
+              1
+            ],
+            "unit_cost_count_loss": 0
+          },
+          {
+            "state_masses": [
+              [
+                "3/5",
+                "2/5",
+                "0"
+              ],
+              [
+                "3/10",
+                "2/5",
+                "3/10"
+              ]
+            ],
+            "narrow_rates": [
+              "3/5",
+              "3/10"
+            ],
+            "broad_rates": [
+              "1",
+              "7/10"
+            ],
+            "objective_set": [
+              0
+            ],
+            "candidate_set": [
+              0
+            ],
+            "unit_cost_count_loss": 0
+          }
+        ],
+        "attainable_count_losses": [
+          0
+        ],
+        "attainable_normalised_losses": [
+          "0"
+        ]
+      },
+      "disagreement": {
+        "cases": [
+          {
+            "state_masses": [
+              [
+                "1/5",
+                "4/5",
+                "0"
+              ],
+              [
+                "3/10",
+                "2/5",
+                "3/10"
+              ]
+            ],
+            "narrow_rates": [
+              "1/5",
+              "3/10"
+            ],
+            "broad_rates": [
+              "1",
+              "7/10"
+            ],
+            "objective_set": [
+              1
+            ],
+            "candidate_set": [
+              0
+            ],
+            "unit_cost_count_loss": 2
+          },
+          {
+            "state_masses": [
+              [
+                "3/5",
+                "0",
+                "2/5"
+              ],
+              [
+                "3/10",
+                "2/5",
+                "3/10"
+              ]
+            ],
+            "narrow_rates": [
+              "3/5",
+              "3/10"
+            ],
+            "broad_rates": [
+              "3/5",
+              "7/10"
+            ],
+            "objective_set": [
+              0
+            ],
+            "candidate_set": [
+              1
+            ],
+            "unit_cost_count_loss": 2
+          }
+        ],
+        "attainable_count_losses": [
+          2
+        ],
+        "attainable_normalised_losses": [
+          "1"
+        ]
+      }
+    }
+  },
+  "limits": [
+    "The grid is finite; universal statements rely on their analytical proofs.",
+    "This check does not establish historical novelty or empirical prevalence.",
+    "No Monte Carlo experiment is run or altered."
+  ]
+}

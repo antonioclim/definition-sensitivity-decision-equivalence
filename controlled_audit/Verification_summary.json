@@ -1,0 +1,129 @@
+{
+  "status": "PASS",
+  "scope": "Complete scientific replay of the retained finite domains after neutral schema and packaging changes; no new stress campaign.",
+  "scientific_outputs_equal_to_retained_runs": [
+    {
+      "directory": "engine/oa_results",
+      "cases": 841,
+      "status": "IDENTICAL_SCIENTIFIC_OUTPUTS"
+    },
+    {
+      "directory": "oracle/oa_results",
+      "cases": 841,
+      "status": "IDENTICAL_SCIENTIFIC_OUTPUTS"
+    },
+    {
+      "directory": "engine/control_results",
+      "cases": 7,
+      "status": "IDENTICAL_SCIENTIFIC_OUTPUTS"
+    },
+    {
+      "directory": "oracle/control_results",
+      "cases": 7,
+      "status": "IDENTICAL_SCIENTIFIC_OUTPUTS"
+    }
+  ],
+  "all_query_rows_equal": 7569,
+  "protocol_projection_sha256": "1aad8c774de8ebd80683d16802e81bfc61f14e2db0da4e44aa7389a9f8060ad1",
+  "common_validation": {
+    "scalar_or_collection_comparisons": 113761,
+    "common_loss_witnesses": 7734,
+    "possible_membership_witnesses": 20579,
+    "selected_set_sources": 15589
+  },
+  "ablation_validation": {
+    "vector_product_loss_witnesses": 7735,
+    "rectangle_loss_witnesses": 7889,
+    "full_ablation_spectra_compared": 15138,
+    "source_assignment_checks": 15470
+  },
+  "controls": 7,
+  "independent_synthetic_checks": 38,
+  "result_totals": {
+    "scenarios": 841,
+    "worlds": 31411,
+    "queries": 7569,
+    "strict_vector_gap_queries": 1,
+    "strict_additional_rectangle_gap_queries": 83,
+    "same_all_three_spectra_queries": 7485,
+    "zero_loss_only_queries": 2523,
+    "nonzero_constant_loss_queries": 4881,
+    "variable_common_loss_queries": 165,
+    "variable_selected_pair_queries": 339,
+    "scenarios_with_vector_gap": 1,
+    "scenarios_with_additional_rectangle_gap": 27
+  },
+  "steps": [
+    {
+      "step": "input_audit",
+      "status": "PASS",
+      "seconds": 0.47185129099989354
+    },
+    {
+      "step": "principal_OA",
+      "status": "PASS",
+      "seconds": 103.04446422900014
+    },
+    {
+      "step": "independent_OA",
+      "status": "PASS",
+      "seconds": 38.12448104600003
+    },
+    {
+      "step": "common_validation",
+      "status": "PASS",
+      "seconds": 13.634374195999953
+    },
+    {
+      "step": "ablation_validation",
+      "status": "PASS",
+      "seconds": 44.43777981800008
+    },
+    {
+      "step": "principal_controls",
+      "status": "PASS",
+      "seconds": 0.415846565000038
+    },
+    {
+      "step": "independent_controls",
+      "status": "PASS",
+      "seconds": 0.06482163700002275
+    },
+    {
+      "step": "control_common_validation",
+      "status": "PASS",
+      "seconds": 0.06432393800014324
+    },
+    {
+      "step": "control_ablation_validation",
+      "status": "PASS",
+      "seconds": 0.11659939199989822
+    },
+    {
+      "step": "principal_synthetic_tests",
+      "status": "PASS",
+      "seconds": 0.2648178580000149
+    },
+    {
+      "step": "independent_synthetic_tests",
+      "status": "PASS",
+      "seconds": 0.06428100399989489
+    },
+    {
+      "step": "production_negative_tests",
+      "status": "PASS",
+      "seconds": 0.0641329110001152
+    },
+    {
+      "step": "summarise",
+      "status": "PASS",
+      "seconds": 4.933697296000219
+    }
+  ],
+  "elapsed_seconds": 157.15065543699984,
+  "limits": [
+    "Separate implementations under a shared specification; not external human review or formal verification.",
+    "No new acquisition, historical Monte Carlo rerun or controlled-access microdata run.",
+    "Runtime is descriptive; work scopes differ and do not support an efficiency comparison."
+  ]
+}

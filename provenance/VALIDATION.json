@@ -1,0 +1,181 @@
+{
+  "schema": "ODSA-local-validation-scope-1.0",
+  "status": "PASS_BOUNDED_LOCAL_PREPARATION_CHECKS",
+  "candidate_published": false,
+  "platform": {
+    "os": "Linux",
+    "python": "3.12.16",
+    "node": "v24.22.3",
+    "native_Windows_PowerShell_execution": false
+  },
+  "execution_location": "Fresh autonomous copy, outputs in new directories outside the payload.",
+  "executed_workflows": {
+    "protocol": {
+      "status": "PASS_PROTOCOL_VALIDATION",
+      "source_unchanged_during_execution": true,
+      "step_exit_codes": [
+        0
+      ]
+    },
+    "oa": {
+      "status": "PASS_OFFLINE_OA_REPLAY",
+      "source_unchanged_during_execution": true,
+      "step_exit_codes": [
+        0
+      ]
+    },
+    "selection": {
+      "status": "PASS_FINITE_SELECTION_CHECKS",
+      "source_unchanged_during_execution": true,
+      "step_exit_codes": [
+        0
+      ]
+    },
+    "controlled-selected": {
+      "status": "PASS_SELECTED_CASE_REPLAY",
+      "source_unchanged_during_execution": true,
+      "step_exit_codes": [
+        0,
+        0
+      ]
+    },
+    "fat-checks": {
+      "status": "PASS_BOUNDED_FAT_CHECKS",
+      "source_unchanged_during_execution": true,
+      "step_exit_codes": [
+        0
+      ]
+    },
+    "stored-simulation": {
+      "status": "PASS_STORED_VALIDATION",
+      "source_unchanged_during_execution": true,
+      "step_exit_codes": [
+        0
+      ]
+    }
+  },
+  "executed_wrapper_sha256": "1a9e04bd7e7038cb284bbcde4a5ba8edbaa88c8559898ec905430c6d6c712cf8",
+  "executed_verifier_sha256": "18b73ee7c4c460aa099b0e58a1bd2945bdedf3cb874b7b8f80563e768b089fe1",
+  "stored_table_validation": {
+    "status": "PASS",
+    "cells_checked": 270,
+    "cell_rows_checked": 1076760,
+    "stream_rows_checked": 1708560,
+    "stochastic_keys_reconciled": 427140,
+    "maximum_absolute_pooling_differences": {
+      "mean": 3.9745984281580604e-14,
+      "sd": 3.362957481933826e-12,
+      "mcse": 5.3173042141238525e-14,
+      "minimum": 0.0,
+      "maximum": 0.0
+    },
+    "pooling_absolute_tolerances": {
+      "mean": 1e-12,
+      "sd": 1e-10,
+      "mcse": 1e-12,
+      "minimum": 0,
+      "maximum": 0
+    },
+    "simulation_executed": false,
+    "historical_validator_recovered": false,
+    "validator_sha256": "268e735bf095bc886753f05ff11cf3a25580002071ef4f867aded04db5f48af7"
+  },
+  "table_identity": [
+    {
+      "bytes": 309496832,
+      "sha256": "6f7364ba54274c899d922e6e723f1f1a363c147ccaad1ba578e01befddf0c8c2",
+      "historical_sha256": "eb494924681ecdd6f88425e387040cf70f5d5e108e6cc55904c514b4ee53bd69",
+      "historical_byte_identity": false
+    },
+    {
+      "bytes": 486082833,
+      "sha256": "3731d24bf8ca22db9a503672c8b09ec09b0657466e38982a1cab8cdeafa8aeaf",
+      "historical_sha256": "3731d24bf8ca22db9a503672c8b09ec09b0657466e38982a1cab8cdeafa8aeaf",
+      "historical_byte_identity": true
+    }
+  ],
+  "OA": {
+    "status": "PASS_OFFLINE_EXACT_RECONSTRUCTION",
+    "input_response_count": 27,
+    "comparisons": {
+      "raw_and_coverage": 758,
+      "point": 559,
+      "secondary": 992,
+      "reporting": 1894
+    },
+    "maximum_exact_numeric_residual": "0",
+    "secondary_subsets_examined": 35100
+  },
+  "selection": {
+    "status": "PASS",
+    "top_k_counts": {
+      "worlds": 11100,
+      "rule_cases": 64200,
+      "tie_free_cases": 17352,
+      "boundary_tied_cases_excluded_from_P4": 46848,
+      "initial_boundary_tie_free_cases": 33832,
+      "sufficient_margin_certificates": 7024
+    },
+    "scope": "Finite corroboration, not universal formal verification."
+  },
+  "controlled_audit": {
+    "stored_evidence_bindings": "PASS_PACKAGE_INTEGRITY_AND_BINDINGS",
+    "retained_scenarios": 841,
+    "retained_controls": 7,
+    "retained_queries": 7569,
+    "selected_case": "sparse_block__bronze_green__rho05__B02",
+    "selected_two_implementation_replay": "PASS_SELECTED_CASE_REPLAY",
+    "selected_scientific_equality": true,
+    "excluded_non_scientific_fields": {
+      "principal": [
+        "timings_seconds",
+        "execution_binding"
+      ],
+      "reference": [
+        "runtime_seconds"
+      ]
+    },
+    "full_grid_rerun_in_this_preparation": false
+  },
+  "FAT_bounded": {
+    "status": "PASS_BOUNDED_FAT_PROJECTION_CHECKS",
+    "original_helper_function_AST_identities": 16,
+    "taxonomy_inputs_compared": 1024,
+    "Node_formula_cases": 20,
+    "Node_formula_assertions": 301,
+    "saved_aggregate_checks": 44,
+    "independent_focused_checks": 51,
+    "independent_fixture_comparisons": 475,
+    "wrong_input_rejected_before_outputs": true,
+    "controlled_microdata_processed": false
+  },
+  "figure_checks": {
+    "retained_CSV_identities": 10,
+    "figures_checked": 5,
+    "exact_rate_checks": 108,
+    "native_vector_raster_structure": "PASS",
+    "scientific_value_and_selection_checks": "PASS",
+    "separate_rebuild_evidence": "See the unchanged figures/VERIFICATION_SUMMARY.json for the separately executed isolated build. No new observations or simulation."
+  },
+  "closed_inventory_failure_tests": {
+    "status": "PASS_BOUNDED_INTEGRITY_FAILURE_TESTS",
+    "checks": 21,
+    "scope": "Changed/missing/extra files, symlinks, unsafe/duplicate manifest paths, malformed manifests, closed archives, unsafe or duplicate members, safe external extraction and truncated archives. Windows path conversion checked statically only."
+  },
+  "not_executed": [
+    "full frozen Monte Carlo simulation",
+    "controlled FAT microdata reconstruction",
+    "native Windows or PowerShell session",
+    "external provider acquisition",
+    "repository or record changes"
+  ],
+  "new_Monte_Carlo_replications": 0,
+  "controlled_microdata_execution": false,
+  "network_requests_for_scientific_workflows": 0,
+  "limits": [
+    "Integrity and bounded tests do not establish mathematical proof, new scientific novelty, external validity or a licence approval.",
+    "The retained full controlled-audit executions are historical scientific records; their complete grid was not repeated for this packaging candidate.",
+    "The original convergence-validator implementation remains unrecovered; structural and moment checks have the documented narrower scope.",
+    "The original source release and current candidate remain distinct; no new publication identifier or date is asserted."
+  ]
+}

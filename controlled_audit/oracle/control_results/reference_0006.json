@@ -1,0 +1,96 @@
+{
+  "schema_version": "TASM-CA-1",
+  "scenario_id": "control_exact_near_tie",
+  "method": "independent explicit enumeration with integer cross-product ordering",
+  "domain_tuples_examined": 1,
+  "feasible_world_count": 1,
+  "infeasible_tuple_count": 0,
+  "world_query_digest_sha256": "0fe6dfc0e9bfcfb19dda4801e3f66cdd9bc7aab17063e5e5766ad6ef6095d52f",
+  "queries": {
+    "near_tie": {
+      "loss_values": [
+        "2"
+      ],
+      "normalised_loss_values": [
+        "1"
+      ],
+      "min_loss": "2",
+      "max_loss": "2",
+      "interval_hull": [
+        "2",
+        "2"
+      ],
+      "interval_hull_is_attainability_claim": false,
+      "witnesses": {
+        "2": {
+          "assignment": [
+            "o0",
+            "o0"
+          ],
+          "counts": {
+            "U1": {
+              "a": 100000000000000000000,
+              "b": 100000000000000000002,
+              "c": 0
+            },
+            "U2": {
+              "a": 100000000000000000001,
+              "b": 100000000000000000001,
+              "c": 0
+            }
+          },
+          "candidate": [
+            "U2"
+          ],
+          "reference": [
+            "U1"
+          ],
+          "fp": [
+            "U2"
+          ],
+          "fn": [
+            "U1"
+          ],
+          "loss": "2",
+          "rates_candidate": {
+            "U1": "50000000000000000000/100000000000000000001",
+            "U2": "1/2"
+          },
+          "rates_reference": {
+            "U1": "50000000000000000001/100000000000000000001",
+            "U2": "1/2"
+          }
+        }
+      },
+      "possible": {
+        "candidate": [
+          "U2"
+        ],
+        "reference": [
+          "U1"
+        ],
+        "fp": [
+          "U2"
+        ],
+        "fn": [
+          "U1"
+        ]
+      },
+      "guaranteed": {
+        "candidate": [
+          "U2"
+        ],
+        "reference": [
+          "U1"
+        ],
+        "fp": [
+          "U2"
+        ],
+        "fn": [
+          "U1"
+        ]
+      }
+    }
+  },
+  "runtime_seconds": 0.00018346599995311408
+}

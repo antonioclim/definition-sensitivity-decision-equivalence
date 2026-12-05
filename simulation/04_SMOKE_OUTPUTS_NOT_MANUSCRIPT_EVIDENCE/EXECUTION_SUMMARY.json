@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "mode": "smoke",
+  "cell_count": 4,
+  "worker_count": 1,
+  "stream_count": 1,
+  "replications_per_stream": 50,
+  "replications_per_cell": 50,
+  "replicate_count": 200,
+  "summary_row_count": 15952,
+  "stream_summary_row_count": 6328,
+  "full_results_generated": false,
+  "manuscript_evidence": false,
+  "ordered_output_independent_of_worker_completion": true,
+  "cpu_count_visible": 5
+}

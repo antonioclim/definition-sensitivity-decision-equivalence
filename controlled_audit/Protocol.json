@@ -1,0 +1,462 @@
+{
+  "protocol_id": "TASM-Controlled-Audit-2026-12-04-v1",
+  "prepared_at_utc": "2026-12-04T08:32:34.483735+00:00",
+  "status": "Scientific projection of the locally fixed design, prepared after its execution. The original design was fixed at prepared_at_utc; this projection is not a new preregistration.",
+  "scope": "Exact finite common-assignment audit, independent common-world reference, controlled aggregate-count stresses.",
+  "prior_exposure": [
+    "The manuscripts and retained empirical and simulation results were already known.",
+    "The two-unit common-pairing {0}/{2} example and common-priority tie example were already known.",
+    "OA zero unknown mass, threshold null, fixed-quota selections and Malta-Cyprus example were already known.",
+    "Raw category counts were inspected to define the finite stress design; none of its new OA stress outputs was inspected before the local design was fixed."
+  ],
+  "source_identity": {
+    "review_archive_sha256": "d9e45779c955803d63a8e405821f2f1c27dee537c98388346675acd3297f9ed1",
+    "oa_input_sha256": "698445e584ebee20effde462e8ec1218f26d78de9644fd505735d034ea900004",
+    "retained_empirical_design_sha256": "1ffc84b64e7f505a12df997453478438d7d38f9d7c85cd4c530bd0c9798e9489",
+    "retained_simulation_design_sha256": "d28a7676940d1f79d54a5aeda8c83394d93e6639600c4002d3651fb5152721ae",
+    "raw_files": [
+      {
+        "path": "openalex/raw/AT.json",
+        "sha256": "c0d50d0d4e3b0214c14d3f6d4c42478ec1466d7bcb1d141792cda471ef85c1e8"
+      },
+      {
+        "path": "openalex/raw/BE.json",
+        "sha256": "680a6350218e87e5a8989dbe0f5e620ab4c03d1e608cb90617925c6fa0afaafc"
+      },
+      {
+        "path": "openalex/raw/BG.json",
+        "sha256": "a316525db086347850dcdaac586c396825d8aced3dd18d1f3abb9ea4e7be93bd"
+      },
+      {
+        "path": "openalex/raw/CY.json",
+        "sha256": "e4a20d1b2f543059e2c6f884f7d748305116bb7674afb6ffd1bce544986d01f3"
+      },
+      {
+        "path": "openalex/raw/CZ.json",
+        "sha256": "b76be55b1066b1ae1e99243fa55bda7443058c0040239c1cffeccc1f231a71b8"
+      },
+      {
+        "path": "openalex/raw/DE.json",
+        "sha256": "4b0e5ef467bda40b50e4e0699eb045e8bb15f27f381d1aa25cdb90edb45eac11"
+      },
+      {
+        "path": "openalex/raw/DK.json",
+        "sha256": "a830a62408f8b3ed153b01c5dc2cafc9a342689574c7a09d47eb7a01012dd458"
+      },
+      {
+        "path": "openalex/raw/EE.json",
+        "sha256": "bf21414e8071e77cdfcbbe87d981ae1d4946d70bd00658e56c4294a62f00461c"
+      },
+      {
+        "path": "openalex/raw/ES.json",
+        "sha256": "7ee274333c10a5e44fc0c023a748605a6e31846aec89a91511c8d3191362b096"
+      },
+      {
+        "path": "openalex/raw/FI.json",
+        "sha256": "e4d666e9eaf2ea0c4f8759270fb8ac500c1960827f027cadb8a195bd5859ac6a"
+      },
+      {
+        "path": "openalex/raw/FR.json",
+        "sha256": "e8a6fc1481d9e96d416d60c7eaa1850f1d0dc13f704ca460d446d7c58d7405f3"
+      },
+      {
+        "path": "openalex/raw/GR.json",
+        "sha256": "c8237475c1f0630c6dd343edcc20980af843305cfa12c0e28f402c5d532f2166"
+      },
+      {
+        "path": "openalex/raw/HR.json",
+        "sha256": "2a4d6ce9457a7c287d8277898f7fa4675bcc86d38806c6e19d19fcb634ec5195"
+      },
+      {
+        "path": "openalex/raw/HU.json",
+        "sha256": "34d4b03f3b27ef25b2d0bc80034286a9eb6352d89106930b400847cd0cb46ddd"
+      },
+      {
+        "path": "openalex/raw/IE.json",
+        "sha256": "a1ed297feab75a19e52ee1bc85125ab5fe093ac43e6febf1a67ed354af0ed438"
+      },
+      {
+        "path": "openalex/raw/IT.json",
+        "sha256": "db7358d111866113c922cf02ceb52b5a4f8b4afe897913879990bebd43e43fd9"
+      },
+      {
+        "path": "openalex/raw/LT.json",
+        "sha256": "d99714509292890508c5c332a11859bf372989c748881bc6cea30c3c566a1b70"
+      },
+      {
+        "path": "openalex/raw/LU.json",
+        "sha256": "2e242f2828aa0e96d0f4a21d57987362bf5b2675d2a29f286474bea6effbafd6"
+      },
+      {
+        "path": "openalex/raw/LV.json",
+        "sha256": "521f2251e4c43e2d4da63ea7d68ab70e2453178a3fc80f487a64a27ebcc7ae6e"
+      },
+      {
+        "path": "openalex/raw/MT.json",
+        "sha256": "fcb91bb721122e246f43576fed5c96588badcf0b19c470217077f4905012d44f"
+      },
+      {
+        "path": "openalex/raw/NL.json",
+        "sha256": "7956374c2afc8f1a8a30ca4934c04767a0955fcab98480e7d7cae5094bea5e0a"
+      },
+      {
+        "path": "openalex/raw/PL.json",
+        "sha256": "c0c3c430f74ffa313b52956c0a418e7d9bcc77cfba1ecb198a8d97bd15ca0411"
+      },
+      {
+        "path": "openalex/raw/PT.json",
+        "sha256": "297bffecced140c9b86e5b2b6e9caf1384cd3c0790ffb7849bc8d948ab6c9884"
+      },
+      {
+        "path": "openalex/raw/RO.json",
+        "sha256": "b55e98fc11f0ccbb19770d6bd8cf55bf628d8372be0c2995984c8f5318379a4b"
+      },
+      {
+        "path": "openalex/raw/SE.json",
+        "sha256": "3d571226f327aaf0e7e2aef5c228fcaa83b46ee17f00557e6b4f8cc71a8e3458"
+      },
+      {
+        "path": "openalex/raw/SI.json",
+        "sha256": "74f0037c72c7ca5b246ba36a8eadd7a2935cb745948231cfa0321f6196aad6ac"
+      },
+      {
+        "path": "openalex/raw/SK.json",
+        "sha256": "47ca7ea600bdddab43668d60b9aafbb2b2701c964288d81360ef56b34700a5d9"
+      }
+    ]
+  },
+  "units": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "state_order": [
+    "bronze",
+    "closed",
+    "diamond",
+    "gold",
+    "green",
+    "hybrid"
+  ],
+  "category_pairs": [
+    [
+      "bronze",
+      "closed"
+    ],
+    [
+      "bronze",
+      "diamond"
+    ],
+    [
+      "bronze",
+      "gold"
+    ],
+    [
+      "bronze",
+      "green"
+    ],
+    [
+      "bronze",
+      "hybrid"
+    ],
+    [
+      "closed",
+      "diamond"
+    ],
+    [
+      "closed",
+      "gold"
+    ],
+    [
+      "closed",
+      "green"
+    ],
+    [
+      "closed",
+      "hybrid"
+    ],
+    [
+      "diamond",
+      "gold"
+    ],
+    [
+      "diamond",
+      "green"
+    ],
+    [
+      "diamond",
+      "hybrid"
+    ],
+    [
+      "gold",
+      "green"
+    ],
+    [
+      "gold",
+      "hybrid"
+    ],
+    [
+      "green",
+      "hybrid"
+    ]
+  ],
+  "active_blocks": [
+    [
+      "AT",
+      "BE",
+      "BG"
+    ],
+    [
+      "CY",
+      "CZ",
+      "DE"
+    ],
+    [
+      "DK",
+      "EE",
+      "ES"
+    ],
+    [
+      "FI",
+      "FR",
+      "GR"
+    ],
+    [
+      "HR",
+      "HU",
+      "IE"
+    ],
+    [
+      "IT",
+      "LT",
+      "LU"
+    ],
+    [
+      "LV",
+      "MT",
+      "NL"
+    ],
+    [
+      "PL",
+      "PT",
+      "RO"
+    ],
+    [
+      "SE",
+      "SI",
+      "SK"
+    ]
+  ],
+  "selection_population": "All 27 countries in every OA case; inactive countries retain observed counts.",
+  "source_semantics": "Retained aggregate country counts, not article microdata. Country publication sets may overlap; sums are not counts of distinct EU publications.",
+  "actual_missingness": "The retained data have zero unknown mass for every country. All new masks and cross-country restrictions are constructed stresses.",
+  "mask_equation": "For pair (a,b), remove m_g from each observed count. Pool 2*m_g. Allocate x_g to a and 2*m_g-x_g to b. Completed a=n_ga-m_g+x_g and b=n_gb+m_g-x_g. Other categories and N_g unchanged. x_g=m_g reproduces observed data.",
+  "families": [
+    {
+      "id": "dense_independent",
+      "blocks": "all 9",
+      "pairs": "all 15",
+      "m": [
+        1,
+        2
+      ],
+      "cap": "m_g=min(m,n_ga,n_gb)",
+      "support": "every integer x_g in [0,2*m_g]",
+      "coupling": "Cartesian product of local allocations; common world across definitions.",
+      "cases": 270
+    },
+    {
+      "id": "dense_conserved",
+      "blocks": "all 9",
+      "pairs": "all 15",
+      "m": [
+        1,
+        2
+      ],
+      "cap": "m_g=min(m,n_ga,n_gb)",
+      "support": "every integer x_g in [0,2*m_g]",
+      "coupling": "Retain only assignments whose total count in category a over the active block equals its observed total. This is a constructed restriction, not an empirical fact about unknown country records.",
+      "cases": 270
+    },
+    {
+      "id": "sparse_block",
+      "blocks": "all 9",
+      "pairs": "all 15",
+      "nominal_total_pool_fraction": [
+        "1/100",
+        "1/20"
+      ],
+      "cap": "m_g=min(floor(rho*N_g/2),n_ga,n_gb)",
+      "support": "distinct x_g in {0,m_g,2*m_g}",
+      "coupling": "Cartesian product of the three-point local supports.",
+      "cases": 270,
+      "limit": "Exact only on this finite three-point support. Does not enumerate all integer completions or a continuum."
+    },
+    {
+      "id": "sparse_synchronised",
+      "blocks": "all 27 units active together",
+      "pairs": "all 15",
+      "nominal_total_pool_fraction": [
+        "1/100",
+        "1/20"
+      ],
+      "cap": "m_g=min(floor(rho*N_g/2),n_ga,n_gb)",
+      "support": "Three explicit common worlds x_g=t*m_g for every g, t in {0,1,2}; remove duplicate worlds if m_g=0 for all g.",
+      "coupling": "A constructed common allocation mode; no empirical correlation or probability is asserted.",
+      "cases": 30,
+      "limit": "27 active coordinates but at most three joint worlds. This is not a test of exhaustive independent 27-dimensional uncertainty."
+    }
+  ],
+  "baseline_cases": 1,
+  "stress_cases": 840,
+  "anticipated_worlds_if_no_mask_caps": 31411,
+  "definitions": {
+    "D1": [
+      "gold",
+      "diamond"
+    ],
+    "D2": [
+      "gold",
+      "diamond",
+      "hybrid",
+      "green"
+    ],
+    "D3": [
+      "gold",
+      "diamond",
+      "hybrid",
+      "green",
+      "bronze"
+    ],
+    "Q": [
+      "gold",
+      "diamond",
+      "hybrid",
+      "bronze"
+    ]
+  },
+  "queries": {
+    "candidate": [
+      "D1",
+      "D2",
+      "D3"
+    ],
+    "reference": "Q",
+    "rules": [
+      {
+        "kind": "lowest_k",
+        "k": 3
+      },
+      {
+        "kind": "highest_k",
+        "k": 3
+      },
+      {
+        "kind": "below",
+        "threshold": "1/4"
+      }
+    ],
+    "cost_fp": "1",
+    "cost_fn": "1"
+  },
+  "cost_scope": "OA stresses use the unit-cost profile only. Historical asymmetric-cost outputs are preserved and not redefined. Rational/asymmetric cost arithmetic is checked separately in synthetic controls.",
+  "priority": [
+    "AT",
+    "BE",
+    "BG",
+    "CY",
+    "CZ",
+    "DE",
+    "DK",
+    "EE",
+    "ES",
+    "FI",
+    "FR",
+    "GR",
+    "HR",
+    "HU",
+    "IE",
+    "IT",
+    "LT",
+    "LU",
+    "LV",
+    "MT",
+    "NL",
+    "PL",
+    "PT",
+    "RO",
+    "SE",
+    "SI",
+    "SK"
+  ],
+  "threshold_semantics": "Strict below threshold; equality excluded.",
+  "arithmetic": "Exact integer counts and rational rates/losses. No tolerance merges ties.",
+  "output_contract": [
+    "Full finite attainable loss spectrum, separate minimum/maximum and interval hull; never fill holes.",
+    "One feasible complete common assignment with counts, rates, selections, FP/FN and loss for each attained value.",
+    "Possible and guaranteed candidate/reference selections and FP/FN sets. Membership possibilities need not be jointly attainable.",
+    "Normalised loss equals action count loss divided by the number of units.",
+    "Every output case, including nulls, failures and capped/timeout cases, retained."
+  ],
+  "comparators": [
+    "Independent exact common-world enumeration with separate count reconstruction and integer cross-product order logic. Same domain, costs, rule and priority.",
+    "Cartesian product of complete feasible per-definition vector images; selected-set image compression is allowed with an explicit equivalence argument. This is an information ablation, not a rival algorithm.",
+    "Separate coordinate-interval rectangles for each definition. Exact selected-set possibilities of these independent closed rectangles. This relaxes cross-country dependence and integer/sparse support as well as common-world coupling."
+  ],
+  "correctness_controls": [
+    "Existing two-unit common-pairing models A and B with spectra {0} and {2}; Cartesian spectrum {0,2}.",
+    "Existing tied two-unit example, separately for both common priority orders; spectrum {0}.",
+    "Synthetic strict threshold equality/empty output, k=0 and k=G, rational costs and near-ties distinguished by exact arithmetic.",
+    "Known coordinate-rectangle coupling counterexample distinct from common-world pairing.",
+    "Negative witness tests: invalid option, changed count, infeasible coupled tuple, wrong tie winner, wrong rate or loss."
+  ],
+  "limits": {
+    "max_enumerated_assignments_per_case": 100000,
+    "max_seconds_per_case_per_implementation": 30,
+    "max_seconds_total_per_implementation": 900,
+    "max_interval_sets_per_query": 100000,
+    "max_selected_set_pairs_per_ablation": 1000000,
+    "timeout_policy": "Retain and label the case; do not silently approximate or change the grid. If scope cannot be completed, apply the stopping and scale-back criteria."
+  },
+  "reporting": {
+    "ordering": "Deterministic family, category pair, level, block order. Preserve all rows.",
+    "illustrative_strict_gap_case": "Choose the lexicographically first (scenario_id,query_id) with strict common-vs-Cartesian loss-spectrum containment outside synthetic controls. If none exists, state none.",
+    "sparse_example_if_useful": "Also report the lexicographically first strict-gap sparse case, labelled constructed. No post-outcome alteration of mask levels or active blocks.",
+    "rates": "Fractions of this designed grid are descriptive grid frequencies, not empirical probabilities, prevalence, or uncertainty estimates.",
+    "runtime": "Descriptive observed runtime for finite scope only. No efficiency or algorithmic-superiority claim; no full benchmark study.",
+    "new_evidence_label": "Controlled stress evidence generated on 4 December 2026; separate from retained empirical and simulation protocols."
+  },
+  "stop_rules": {
+    "technical_pass": "Both independent common-world implementations agree on all completed finite cases; every returned witness is independently validated; nulls and priorities retained.",
+    "operational_gain": "A relevant inspectable assignment/loss explanation at the declared scale; a strict gap beyond the two-unit control is informative but not proof of algorithmic novelty.",
+    "stronger_methodological_claim": "Requires an independently justified exact reduction, useful new certificate or reproducible computational advantage beyond straightforward common-world enumeration; correctness and ablation gaps alone do not suffice.",
+    "scale_back_applied_audit": "No useful operational gain, dependence on post-hoc/extreme masks, no justified increment beyond ordinary common-world enumeration, or computational scope not supported. Retain the null/negative outcome. Do not expand the campaign to seek favourable results."
+  },
+  "projection_prepared_at_utc": "2026-12-04T12:32:57.276958+00:00",
+  "original_design_sha256": "86afbd2ade500b63e6f6cde3ed660c49a0955b9beb0291d3422a78a0f5612f7f",
+  "projection_scope": "Scientific fields retained; internal version and editorial authorisation records omitted. Domains, rules, costs, selection of the illustrative case and stopping criteria are unchanged."
+}

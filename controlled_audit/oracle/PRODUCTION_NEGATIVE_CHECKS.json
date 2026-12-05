@@ -1,0 +1,18 @@
+{
+  "scope": "Production ablation witnesses deliberately mislabelled as common categorical witnesses",
+  "status": "PASS",
+  "checks": [
+    {
+      "scenario_id": "control_pairing_A",
+      "false_common_loss": "2",
+      "status": "PASS",
+      "expected_rejection": "witness reference does not reproduce"
+    },
+    {
+      "scenario_id": "control_pairing_B",
+      "false_common_loss": "0",
+      "status": "PASS",
+      "expected_rejection": "witness reference does not reproduce"
+    }
+  ]
+}

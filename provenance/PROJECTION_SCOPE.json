@@ -1,0 +1,14 @@
+{
+  "status": "DECLARED_SCIENTIFIC_PROJECTION",
+  "original_public_source_version": "1.0.0",
+  "original_release_sha256": "486756279540cb7bad05ba992a4975bc780b912aee991f1a52d44ad428c3aa91",
+  "original_scientific_archive_sha256": "62c5fcb825d1ddaed0e1816d45599bd6e11a5e00ead26af970d4dffc3873383e",
+  "exact_frozen_protocol_sha256": "1d7361861b4eee84dda9313a52ca3a3643873744d933bcdd208dab795ec18e22",
+  "mathematical_protocol_changes": false,
+  "complete_retained_table_bytes_changed": false,
+  "original_files_overwritten": false,
+  "FAT_helper_functions_retained_AST_identical": 16,
+  "FAT_projection": "CLI locators, bindings and presentation/workflow metadata are projected. Original mathematical helper functions and exact executable contracts are unchanged. No controlled-input execution of the projection is claimed.",
+  "controlled_audit": "Original local design time, known prior results, finite supports, stopping criteria, exact algorithms and every result/witness remain unchanged. Its complete observed and stress grid is distinct from the frozen simulation.",
+  "omitted_material": "Private editorial records, local operational records, upstream Stata code not needed for this toolkit, manuscripts and document exports are not included. No hidden or external source is required for the provided offline workflows; FAT requires its separately authorised canonical input."
+}

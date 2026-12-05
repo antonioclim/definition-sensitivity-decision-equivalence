@@ -1,0 +1,35 @@
+{
+  "projection_notice": "Historical scientific evidence, not execution of the present packaging projection. Source identities and numerical results retain their original scope; administrative phase fields are omitted.",
+  "original_sha256": "819aa26b17c5e2ed1b88ff7f1ca42a9cc7d3af16fd1d6a9b7cdde7213102e04c",
+  "historical_record": {
+    "schema_version": "R14.1-FAT-portable-comparison-1.0",
+    "created_utc": "2026-11-11T21:53:25.111605+00:00",
+    "status": "PASS_PORTABLE_DEPENDENCY_SUBSET_REPLAY",
+    "comparison": "Original recovered R13 tree execution against the included unchanged required R13 subset execution, using the same canonical CSV and frozen recovery amendment.",
+    "deterministic_private_file_comparisons": {
+      "normalised_weighted.json": true,
+      "normalised_matched_row_unweighted.json": true,
+      "weighted_point_results.json": true,
+      "matched_row_point_results.json": true,
+      "secondary_ties.json": true,
+      "reconstruction_internal.json": true
+    },
+    "public_code_and_source_identities_identical": true,
+    "all_portable_execution_fixed_gates_pass": true,
+    "runtime": {
+      "python": "3.12.14",
+      "platform": "linux",
+      "jsonschema": "4.26.0",
+      "node": "v24.22.1"
+    },
+    "producer_receipt_sha256": "3d87c4d45d60704759d3ff8fbee2a65ceb6ff44988b5775aa4266525aa4b024c",
+    "portable_receipt_sha256": "e2d7d77bdae9cee32cd66a862720c1338234e3c0ab77b66d9f394cd8bacff6cd",
+    "private_output_hashes_published": false,
+    "new_numerical_outputs_and_exact_eligible_count": "WITHHELD",
+    "limits": [
+      "The comparison concerns the named new R14.1 files; it does not recover or compare original R14 bytes.",
+      "Native Windows and native browser execution were not performed.",
+      "Historical replay timestamps and log context are intentionally outside the deterministic comparison."
+    ]
+  }
+}

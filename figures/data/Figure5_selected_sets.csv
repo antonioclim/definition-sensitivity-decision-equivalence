@@ -1,0 +1,13 @@
+rule,definition,selected_countries_alphabetical,also_selected_under_Q,selected_outside_Q,missed_Q_selected,false_selection_count,missed_reference_count,loss_count,denominator,loss_fraction_over_27,loss_exact_reduced,loss_decimal6
+lowest_3,Q,BE;FR;LU,BE;FR;LU,,,0,0,0,27,0/27,0,0.000000
+lowest_3,D1,DK;FR;LU,FR;LU,DK,BE,1,1,2,27,2/27,2/27,0.074074
+lowest_3,D2,FR;GR;MT,FR,GR;MT,BE;LU,2,2,4,27,4/27,4/27,0.148148
+lowest_3,D3,CY;FR;GR,FR,CY;GR,BE;LU,2,2,4,27,4/27,4/27,0.148148
+highest_3,Q,BG;HU;RO,BG;HU;RO,,,0,0,0,27,0/27,0,0.000000
+highest_3,D1,HR;LT;PL,,HR;LT;PL,BG;HU;RO,3,3,6,27,6/27,2/9,0.222222
+highest_3,D2,FI;HU;NL,HU,FI;NL,BG;RO,2,2,4,27,4/27,4/27,0.148148
+highest_3,D3,BG;FI;NL,BG,FI;NL,HU;RO,2,2,4,27,4/27,4/27,0.148148
+below_one_quarter,Q,,,,,0,0,0,27,0/27,0,0.000000
+below_one_quarter,D1,,,,,0,0,0,27,0/27,0,0.000000
+below_one_quarter,D2,,,,,0,0,0,27,0/27,0,0.000000
+below_one_quarter,D3,,,,,0,0,0,27,0/27,0,0.000000

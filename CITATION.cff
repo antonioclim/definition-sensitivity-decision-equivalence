@@ -1,20 +1,18 @@
 cff-version: 1.2.0
-message: "Cite the archived version once its Zenodo record is public. See LICENSE.md for component-specific grants."
-title: "Definition sensitivity and decision equivalence in science and technology indicators: reproducibility materials"
+message: "If you use these materials, cite the specified version and record the SHA-256 identity of MANIFEST_SHA256.json."
+title: "ODSA scientific reproducibility materials: definition sensitivity and decision equivalence"
 type: software
-version: "1.0.0"
+version: 1.1.0
 authors:
   - family-names: Clim
     given-names: Antonio
-    affiliation: "Bucharest University of Economic Studies"
-    orcid: "https://orcid.org/0000-0003-4745-0431"
-repository-code: "https://github.com/antonioclim/definition-sensitivity-decision-equivalence"
-doi: "10.5281/zenodo.24213372"
-abstract: "Computational materials for the study of definition sensitivity and decision equivalence, including the frozen simulation protocol and code, retained metric-summary outputs, captured OpenAlex responses, offline verification, public historical FAT evidence and editable figures. The OpenAlex materials cover the 2024 publication cohort as observed in responses captured in November 2026. See LICENSE.md and RIGHTS_INVENTORY.json for the terms that apply to individual components."
+    affiliation: Bucharest University of Economic Studies
+    orcid: https://orcid.org/0000-0003-4745-0431
+    email: antonio.clim@csie.ase.ro
+abstract: "Scientific reproducibility materials containing frozen simulation sources and retained summaries, offline OpenAlex reconstruction, controlled finite-domain results and witnesses, FAT tools with a controlled-input boundary and editable figure sources. The distribution retains null outcomes, source identities and the documented limits of the evidence."
 keywords:
-  - scientometric indicators
-  - open access
-  - technology adoption
-  - decision equivalence
+  - decision support
   - sensitivity analysis
+  - operational research
   - partial identification
+  - reproducibility

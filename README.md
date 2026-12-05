@@ -1,93 +1,134 @@
-# ODSA reproducibility materials · version 1.0.0
+# ODSA scientific reproducibility materials
 
-Research project: **Definition sensitivity and decision equivalence in science and technology indicators**. Author: Antonio Clim, Bucharest University of Economic Studies.
+**Version 1.1.0**
 
-This distribution was prepared from the PC1 candidate derived from R19. Its Git tag is designated as `v1.0.0`. The Zenodo version DOI `10.5281/zenodo.24213372` was reserved in draft `24213372`. Consult the repository and DOI record for publication status and date.
+Research software and recorded scientific data for *Definition sensitivity and decision equivalence in science and technology indicators*, by Antonio Clim, Bucharest University of Economic Studies.
 
-- [GitHub repository](https://github.com/antonioclim/definition-sensitivity-decision-equivalence)
-- [Zenodo version DOI](https://doi.org/10.5281/zenodo.24213372)
+The distribution combines the retained frozen simulation, offline OpenAlex reconstruction, public production-planning evidence, a separate controlled finite-domain audit and editable figure sources. It supports inspection and reproduction of definition-dependent indicator values, selected units and objective-relative losses. The scientific results, null outcomes and their limits are retained.
 
-## Contents
+## Scientific components
 
-| Directory | Contents |
+| Directory | Evidence and executable scope |
 |---|---|
-| `simulation/` | Exact visible copies of the frozen simulation protocol, engine, tests and retained aggregate evidence |
-| `oa/` | Captured R14.1 OpenAlex responses, frozen protocol, exact-arithmetic processing, outputs and independent checks |
-| `scientific/ODSA_SCIENTIFIC_RECORDS_PC1.zip` | Complete retained metric-summary CSVs, historical verification, public FAT components and recovered independent FAT checks |
-| `figures/` | Five current figures, editable ODG/FODG/SVG, export formats, source values and scientific caption registry |
-| `evidence/` | Exact archive identity and historical source-to-candidate lineage |
-| `third_party_notices/` | Applicable upstream notices with their original scope |
-| `LICENSE.md`, `LICENSES/`, `RIGHTS_SCOPE.json`, `RIGHTS_INVENTORY.json` | Approved licence grants and upstream terms by component and file |
+| `simulation/` | Original frozen protocol and engine, complete stored metric-summary tables, reference tables and structural/moment validator |
+| `empirical/` | All 27 retained OA responses, exact-arithmetic replay, stipulated design and permitted historical production-planning aggregates |
+| `controlled_audit/` | Complete baseline plus 840 constructed scenarios, seven controls, both exact implementations, every result and common/relaxed-domain witnesses |
+| `fat/` | Autonomous controlled-input FAT producer, replay adapter, independent verifier, exact contracts and bounded synthetic/aggregate checks; no controlled CSV or protected outputs |
+| `figures/` | Five original-data figures, native ODG/FODG, SVG, PNG, CSV/scene inputs and standalone build/check tools |
+| `provenance/` | Scientific source identities, explicit projection boundaries and current validation scope |
+| `LICENSES/`, `third_party_notices/` | Retained exact legal texts and notices; see the component-specific scope in `RIGHTS.md` |
 
-The manuscript, supplementary article documents and a historical manuscript-integration text are maintained separately. The distribution preserves the scientific archive, code, numerical inputs and results, frozen protocols, figures and audit records from PC1 byte for byte. In that earlier projection, three internal draft-portal references were removed from a historical technical README, and a factual World Bank source-route record took the place of the raw catalogue-page transcript. The source-route record preserves the catalogue identifier, DOI, access URLs, producer names, observed data-file dimensions and original capture hash.
+The two large simulation CSVs are stored without changing their uncompressed bytes inside `simulation/retained_metric_tables.zip`. Every repository file is below 100 MiB. No large table is omitted, no external data download is required for stored-table validation and no Git LFS or Actions workflow is used. The explicit `stored-simulation` command extracts these tables into a new external work directory and validates them there.
 
-The independent FAT verifier, its adjacent mathematical module, its public historical review and its synthetic-check source were recovered byte for byte from the supplied R17 historical capsule. The recovered public review matches the hash required by the existing FAT acceptance ledger. These files are in `scientific_records/independent/` after extraction. Recovery adds no new FAT calculation or new approval.
+## Start with integrity
 
-## Verify and extract
-
-Use Python 3.12 or newer. Run these commands from the extracted archive root:
+Use Python 3.12 or later. Integrity checking, stored-table validation, OA replay, finite selection checks and the controlled audit use the Python standard library. Run from this extracted root:
 
 ```console
 python -B reproduce.py verify
-python -B reproduce.py prepare-simulation --work-dir ../odsa_scientific_1_0_0
 ```
 
-The commands use the standard library. Verification checks a closed file inventory, sizes and SHA-256 values, the OA component, the scientific archive and the visible scientific source projection. Extraction additionally verifies the inner closed manifest. Use a new or empty work directory outside the distribution. The wrapper writes the execution receipt and other generated files to that directory.
+The expected result is `PASS_FILE_INTEGRITY`. It verifies the closed outer inventory and every uncompressed member of the archived metric tables, including CRC and exact SHA-256 identities. It rejects changed, extra, missing, duplicated, unsafe or symbolic entries. Integrity success establishes file identity within the declared scope, not mathematical proof or independent validation of the scientific conclusions.
 
-The extracted root is `../odsa_scientific_1_0_0/scientific_records/`. Its `frozen_simulation/09_R4_FULL_REPRODUCTION/outputs/` contains the complete retained **metric-summary tables** from the registered 1,080,000-replication execution. The original engine, protocol and explicit full-run gate are included for separate use.
+For a genuine Git clone only, add `--allow-git-metadata` to explicitly exclude its root Git metadata from the scientific inventory. This option performs no Git command. The supplied archives themselves contain no Git internals. `.gitattributes` disables automatic line-ending conversion so the scientific byte identities are retained.
 
-Historical manifests, receipts and source registers identify their original scope. In the extracted archive, `scientific_records/SOURCE_PROJECTION_PC1.json` describes the earlier PC1 projection. The top-level `MANIFEST_SHA256.json` lists the version 1.0.0 payload. The historical R10 compatibility-view tool pins the original R5 manifests. For this distribution, use the commands on this page.
+## Bounded offline workflows
 
-## Offline OpenAlex replay
-
-Create a separate environment and install the exact dependencies in `requirements-oa.txt` if they are not already available:
+Choose a new directory outside the payload for each operation. Existing destinations are refused. None of the following commands executes a full Monte Carlo run or controlled microdata:
 
 ```console
-python -m venv ../odsa_env
+python -B reproduce.py oa --work-dir ../odsa_oa_check
+python -B reproduce.py selection --work-dir ../odsa_selection_check
+python -B reproduce.py controlled-selected --work-dir ../odsa_selected_check
+python -B reproduce.py stored-simulation --work-dir ../odsa_stored_check
 ```
 
-On Windows PowerShell 5.1:
+The OA workflow uses all 27 retained provider responses. It reconstructs the represented point/secondary results and reporting tables with exact arithmetic, without contacting OpenAlex. The selection workflow is bounded finite corroboration, not a proof replacement. The selected controlled case reruns both implementations and compares every scientific result with its retained record, excluding only explicitly named timing and batch-binding metadata. The complete finite audit remains available as an explicit separate operation:
+
+```console
+python -B reproduce.py controlled-all --work-dir ../odsa_controlled_full
+```
+
+That command runs the complete 841-scenario audit, seven controls and its independent checks. It is not the frozen Monte Carlo simulation. The component documentation distinguishes the retained original full-audit execution from the bounded checks reported for this version; availability of a command does not establish that it was executed.
+
+## Environments without administrator installation
+
+Python and, for FAT checks, Node.js must already be available. The project does not invoke `sudo`, install operating-system packages or activate a shell execution-policy workaround.
+
+### Ubuntu/Linux
+
+The core standard-library workflows can use an existing Python 3.12+ installation. For protocol validation or optional simulator execution, create a sibling environment:
+
+```bash
+python3.12 -m venv ../odsa_env
+../odsa_env/bin/python -m pip install -r simulation/03_EXECUTABLE/requirements.txt
+../odsa_env/bin/python -B reproduce.py protocol --work-dir ../odsa_protocol_check
+```
+
+No activation is required. Dependency installation may contact the package index; the scientific replay/check operations themselves are offline. If the Python `venv` facility is unavailable, use an already prepared environment with the pinned requirements; this package does not request administrator changes.
+
+### Windows PowerShell 5.1
+
+The Python launcher and Python 3.12 must already be installed. Direct native-command invocation avoids activation and is compatible with PowerShell 5.1 syntax:
 
 ```powershell
-& '..\odsa_env\Scripts\python.exe' -m pip install -r requirements-oa.txt
-& '..\odsa_env\Scripts\python.exe' -B reproduce.py oa --work-dir '..\oa_replay_1_0_0'
-if ($LASTEXITCODE -ne 0) { throw 'OA replay failed. Read the external work-directory logs.' }
+py -3.12 -m venv '..\odsa_env'
+if ($LASTEXITCODE -ne 0) { throw 'Environment creation failed.' }
+& '..\odsa_env\Scripts\python.exe' -m pip install -r 'simulation\03_EXECUTABLE\requirements.txt'
+if ($LASTEXITCODE -ne 0) { throw 'Dependency installation failed.' }
+& '..\odsa_env\Scripts\python.exe' -B reproduce.py protocol --work-dir '..\odsa_protocol_check'
+if ($LASTEXITCODE -ne 0) { throw 'Protocol check failed; read the external log.' }
+& '..\odsa_env\Scripts\python.exe' -B reproduce.py oa --work-dir '..\odsa_oa_check'
+if ($LASTEXITCODE -ne 0) { throw 'OA check failed; read the external log.' }
 ```
 
-On Linux or macOS:
+Apply the same exit-code check after each later native command. The reported validation was performed on Linux. Native PowerShell/Windows and browser execution have not been established by those checks.
+
+## Optional paths and exact dependencies
+
+| Operation | Requirements |
+|---|---|
+| Core integrity, retained-table validation, OA, finite selection, controlled audit | Python 3.12+ standard library |
+| Frozen protocol validation and original simulator | `simulation/03_EXECUTABLE/requirements.txt`: NumPy 2.3.5, PyYAML 6.0.3, pytest 9.0.2 |
+| FAT bounded synthetic/aggregate checks | Python 3.12+ and Node.js; no controlled input |
+| Intentional FAT reconstruction | `fat/requirements.txt`, Node.js and the separately authorised exact CSV |
+| Figure rebuilding | `figures/requirements.txt`; external exporters and fonts as documented in `figures/README.md` |
 
 ```console
-../odsa_env/bin/python -m pip install -r requirements-oa.txt
-../odsa_env/bin/python -B reproduce.py oa --work-dir ../oa_replay_1_0_0
+python -B reproduce.py fat-checks --work-dir ../odsa_fat_checks
+python -B figures/verify_package.py
+python -B figures/code/verify_figures.py
+python -B figures/code/rebuild_figures.py --output-dir ../odsa_figures_rebuilt --dpi 1200
 ```
 
-Dependency installation can contact the package index. The replay itself uses retained local inputs, makes no provider acquisition and compares six substantive outputs byte for byte. The execution receipt reports actual independent result and reporting comparisons. The zero-selection result for the strict below-25% threshold is retained.
+The FAT bounded checks compare retained mathematical functions, finite row classifications, Node parser/formula mechanics, public aggregates and independent synthetic fixtures. A deliberately incorrect synthetic CSV must be rejected before protected output is created. These checks do not constitute a new FAT empirical replay.
 
-The source is the R14.1 recovery acquisition. It does not recover the missing original R14 bytes. The cohort is 2024; responses were collected sequentially in November 2026 and country counts can overlap. The objective Q is stipulated. Neither semantic mismatch nor action disagreement is an established measure of welfare or policy effectiveness.
+An intentional full simulation remains gated in the unchanged runner:
 
-## Runtime dependencies and optional paths
+```console
+python -B simulation/03_EXECUTABLE/run_protocol.py --protocol simulation/02_FROZEN_PROTOCOL/eint_r2_decision_protocol.yml --freeze simulation/02_FROZEN_PROTOCOL/eint_r2_decision_protocol.freeze.json --output-dir ../odsa_new_full_simulation --mode full --authorise-full --workers 1
+```
 
-| Path | Supplied dependency record | Scope |
-|---|---|---|
-| Integrity and extraction | Python standard library, Python >=3.12 for the outer wrapper | No numerical rerun |
-| OA replay | `requirements-oa.txt` | `jsonschema==4.26.0` and its pinned dependencies |
-| Frozen simulation | `simulation/03_EXECUTABLE/requirements.txt` | `numpy==2.3.5`, `PyYAML==6.0.3`, `pytest==9.0.2`; no automatic full run |
-| Current figure generation | `figures/requirements_figures.txt` | lxml, PyMuPDF and Pillow; external `soffice`, `pdftops`, `inkscape` and `gs` for the documented export checks |
-| Historical figure reproduction | Inner `frozen_simulation/05_FIGURE_REPRODUCTION/requirements_*.txt` | Matplotlib, pandas, Pillow, NumPy and optional python-pptx |
-| FAT replay | Inner `fat/requirements_fat_r14_1.txt` and FAT README | Python, jsonschema and Node.js; separately authorised exact source input required |
+This requests the original 1,080,000 replications. It was not executed as part of the bounded validation reported for this version. The original implementation can vary in last-bit floating-point summation across processes; assess numerical agreement and byte identity separately.
 
-Keep each component's pinned dependency files and original scientific entry points. Historical source availability and native-platform acceptance are separate claims. Linux verification does not establish Windows, PowerShell, Microsoft Word, browser or submission-portal acceptance.
+## Results and limitations that remain
 
-## FAT access and evidence boundary
+The stored simulation covers 270 cells and contains 1,076,760 pooled/deterministic summary rows and 1,708,560 stream-summary rows. It retains metric summaries, not individual replicate trajectories. The stream table matches its registered historical fingerprint; the pooled table does not. Its current bytes are the retained reproduced table. The original full-run convergence-validator source remains unrecovered. The supplied validator has a structural/moment scope and does not recreate the original z-span or stream-index-drift implementation.
 
-The private World Bank CSV and record-level working material are excluded. A new FAT replay requires the separately authorised exact canonical input identified in the FAT README. The producer never downloads that input. The required numbered recovery amendment is supplied in the outer `oa/05_AUDIT_AND_CONTINUITY/R14_1_AMENDMENT_01_RECOVERY.json`.
+The OA cohort concerns 2024 publications, captured in a sequential November 2026 batch. Country-associated sets can overlap. The original acquisition payload preceding the retained recovery batch was lost; that failure is not reversed or backdated by replay. The objective, costs and quotas are stipulated. Empty threshold selections, all null comparisons and uncertainty limitations remain visible.
 
-After extraction, the recovered independent verifier is `scientific_records/independent/verify_fat_r141.py`, with `r141_independent_math.py` beside it. Its retained public historical review is `R141_FAT_INDEPENDENT_REVIEW_PUBLIC.json`. The FAT README describes the producer and independent-review commands. Its `/component/independent/` placeholder maps to this recovered directory. Place any new protected run outside the distributed tree and never include it in an upload.
+The controlled audit reports all 7,569 queries. Only one stress query has a strict common-versus-vector-product gap: common loss `{4}`, relaxed loss `{2, 4}`, so the exact minimum rises from 2 to 4 while the maximum stays 4. All 4,860 dense queries retain equal spectra; the 83 additional rectangle effects are a separate consequence of removing cross-country restrictions. The 7,485 queries with all three spectra equal are retained. The constructed masks are not observed missing records, and grid frequencies are not empirical probabilities. The independent common-assignment reference returns the same scientific result; no new ranking algorithm or efficiency advantage is claimed.
 
-All four new FAT numerical blocks, the new eligible roster and the exact eligible count remain withheld. Recovery of public code and evidence does not release those results. The original World Bank download date and unresolved upstream state-eligibility limits remain open. The historical original full convergence-validator source remains unavailable; later bounded validators and reconciliation evidence are retained with their stated scope.
+Controlled FAT microdata, private working records, the newer eligible roster, exact eligible count and four newer FAT numerical blocks are absent. `fat/README.md` documents the exact input identity and the separate intentional execution. Current bounded checks establish neither an empirical rerun of the projected code nor permission to release protected results. The original download-event date, upstream indicator construction and unresolved-row eligibility limitations remain open.
 
-## Rights and attribution
+## Provenance, rights and citation
 
-Antonio Clim approved MIT for his original code and CC BY 4.0 for his software and protocol documentation, original figures and approved contributions to aggregate results. OpenAlex provider material and the seven World Bank Stata files retain their upstream terms. For the exact scopes, see [LICENCE scope](LICENSE.md) and the file-level inventory. `CITATION.cff` identifies this version for citation when it becomes available.
+The original v1.0.0 scientific sources retain their historical identities. The distribution uses labelled scientific projections whose source hashes, mathematical inputs, algorithms, numerical results and limitations remain traceable. The simulation YAML/freeze and complete table bytes remain unchanged. The FAT projection is explicitly distinguished from the historical byte-identical HTML and its recorded execution; its numerical functions and contracts are preserved, while presentation/workflow labels and file bindings differ.
 
-The source-to-candidate ledger records the provenance of the earlier PC1 preparation.
+The historical source release is [v1.0.0 on GitHub](https://github.com/antonioclim/definition-sensitivity-decision-equivalence/releases/tag/v1.0.0). The recorded identifier `10.5281/zenodo.24213372` pertains only to those historical materials; it is not a DOI for version 1.1.0. The version 1.0.0 record is published according to its retained record export; the concept DOI is `10.5281/zenodo.24213371`. Version 1.1.0 is a separate, as yet unpublished distribution. No new Zenodo version record or DOI is asserted.
+
+`CITATION.cff` and `CITATION.md` identify this version. No DOI or publication date has been assigned to version 1.1.0. `RIGHTS.md` and `RIGHTS_INVENTORY.json` distinguish retained original grants, provider terms and the confirmed component-specific terms for later original contributions. The archive is not uniformly dual-licensed. Source facts, third-party notices and controlled-data exclusions retain their own status.
+
+## Contact
+
+Antonio Clim, Bucharest University of Economic Studies: [antonio.clim@csie.ase.ro](mailto:antonio.clim@csie.ase.ro).
